@@ -89,6 +89,18 @@ export const Cabin: Background = ({layer, p}) => {
         {!ground && (
           <path d={`M ${win.x + 20},${win.y + 330} L ${win.x + 330},${win.y + 250} L ${win.x + 330},${win.y + 290} L ${win.x + 60},${win.y + 350} Z`} fill={sky === 'night' ? '#4A5266' : '#D9DDE0'} />
         )}
+        {bool(p.snowWing) && (
+          <g>
+            <rect x={win.x} y={win.y + 250} width={win.w} height={win.h} fill="#D9DEE3" />
+            <path d={`M ${win.x + 20},${win.y + 250} L ${win.x + 330},${win.y + 200} L ${win.x + 330},${win.y + 250} L ${win.x + 60},${win.y + 280} Z`} fill="#C9CED3" />
+            <path d={`M ${win.x + 24},${win.y + 246} L ${win.x + 330},${win.y + 196} L ${win.x + 330},${win.y + 186} Q ${win.x + 180},${win.y + 200} ${win.x + 30},${win.y + 238} Z`} fill="#FFFFFF" opacity={1 - num(p.sprayK, 0)} />
+            {num(p.sprayAt, 999) <= t &&
+              Array.from({length: 10}).map((_, i) => {
+                const u = ((t - num(p.sprayAt, 0)) * 1.2 + i / 10) % 1;
+                return <circle key={i} cx={win.x + 260 - u * 200} cy={win.y + 80 + u * 140} r={6 + u * 8} fill="#F08A3C" opacity={0.8 * (1 - u * 0.5)} />;
+              })}
+          </g>
+        )}
         {!ground && engine && (
           <g>
             <rect x={win.x + 168} y={win.y + 300} width={14} height={30} fill="#B9BEC3" />

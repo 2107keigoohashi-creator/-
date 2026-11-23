@@ -699,7 +699,28 @@ const Speedo: React.FC<{o: Overlay}> = ({o}) => {
   );
 };
 
+// 降る雪（画面全体）
+const Snowfall: React.FC<{o: Overlay}> = ({o}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = f / fps;
+  const count = n(o.count, 70);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <svg width={1080} height={1920}>
+        {Array.from({length: count}).map((_, i) => {
+          const sp = 90 + (i % 7) * 25;
+          const x = ((i * 137) % 1080) + Math.sin(t * 1.2 + i) * 20;
+          const y = (((i * 263) % 1920) + t * sp) % 1920;
+          return <circle key={i} cx={x} cy={y} r={3 + (i % 4) * 2} fill="#FFFFFF" opacity={n(o.opacity, 0.85)} />;
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 const SCREEN: Record<string, React.FC<{o: Overlay}>> = {
+  snowfall: Snowfall,
   speedo: Speedo,
   fog: Fog,
   aedPanel: AedPanel,

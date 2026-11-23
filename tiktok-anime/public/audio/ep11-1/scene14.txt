@@ -1,0 +1,1 @@
+{"text":"雪が降り続くと、決められた時間を過ぎたところで、また、凍りはじめてしまう。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}

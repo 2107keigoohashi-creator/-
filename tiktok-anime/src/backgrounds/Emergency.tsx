@@ -1077,3 +1077,92 @@ export const TireZone: Background = ({layer, p}) => {
     </g>
   );
 };
+
+// 除氷（横から）：雪の積もった機体に、車のアームからオレンジの液を吹きつける。sprayAt で開始
+export const DeiceTruck: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (layer === 'front') return null;
+  const t = frame / fps;
+  const sprayAt = num(p.sprayAt, 99);
+  const u = Math.max(0, t - sprayAt);
+  const melt = Math.min(1, u / 4);
+  const x = 520;
+  const y = 860;
+  const nozzle: [number, number] = [x + 140, y - 260];
+  return (
+    <g>
+      <rect x={0} y={0} width={1080} height={1920} fill="#B9C3CC" />
+      <rect x={0} y={1000} width={1080} height={920} fill="#E9EEF2" />
+      <g transform={`translate(${x}, ${y}) scale(1.6)`}>
+        <Airliner x={0} y={0} rot={0} s={1} />
+        {/* 雪（胴体と翼の上） */}
+        <path d="M -200,-44 L 170,-44 Q 230,-40 240,-20 L 170,-50 L -200,-50 Z" fill="#FFFFFF" opacity={1 - melt} />
+        <path d="M -60,4 L 40,4 L 0,-2 L -80,-2 Z" fill="#FFFFFF" opacity={1 - melt} />
+        <path d="M -40,6 L -120,70 L -80,70 L 40,6 Z" fill="#FFFFFF" opacity={0.9 * (1 - melt)} />
+      </g>
+      {/* 除氷車 */}
+      <g transform="translate(760, 1180)">
+        <rect x={0} y={-120} width={240} height={110} rx={12} fill="#2F6FB3" />
+        <rect x={170} y={-100} width={60} height={50} rx={6} fill="#4E5E72" />
+        <circle cx={50} cy={0} r={28} fill="#2A2D33" />
+        <circle cx={200} cy={0} r={28} fill="#2A2D33" />
+        <line x1={60} y1={-120} x2={nozzle[0] - 760} y2={nozzle[1] - 1180} stroke="#F2C14E" strokeWidth={22} />
+        <rect x={nozzle[0] - 760 - 30} y={nozzle[1] - 1180 - 30} width={60} height={50} rx={8} fill="#F2C14E" />
+      </g>
+      {t >= sprayAt &&
+        Array.from({length: 16}).map((_, i) => {
+          const k = ((t - sprayAt) * 1.4 + i / 16) % 1;
+          const sx = nozzle[0] - k * 380 + Math.sin(i) * 20;
+          const sy = nozzle[1] + k * 200 + k * k * 120;
+          return <circle key={i} cx={sx} cy={sy} r={8 + k * 10} fill="#F08A3C" opacity={0.85 * (1 - k * 0.6)} />;
+        })}
+      {t >= sprayAt && <path d={`M ${nozzle[0]},${nozzle[1]} Q ${nozzle[0] - 200},${nozzle[1] + 40} ${nozzle[0] - 380},${nozzle[1] + 320}`} stroke="#F7B27A" strokeWidth={30} fill="none" opacity={0.35} />}
+    </g>
+  );
+};
+
+// 翼の断面と空気の流れ。iced で表面がざらざらになり、上の流れが乱れる
+export const Airflow: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (layer === 'front') return null;
+  const t = frame / fps;
+  const iced = bool(p.iced);
+  const wing = 'M 220,760 Q 300,660 520,650 Q 780,650 900,740 Q 780,770 520,780 Q 320,790 220,760 Z';
+  return (
+    <g fontFamily="Noto Sans JP" fontWeight={900}>
+      <rect x={0} y={0} width={1080} height={1920} fill="#1E2A3C" />
+      {Array.from({length: 6}).map((_, j) => {
+        const yy = 560 - j * 40 + 0;
+        return Array.from({length: 7}).map((__, i) => {
+          const k = ((t * 0.5 + i / 7) % 1);
+          const x0 = 60 + k * 960;
+          const base = yy + (x0 > 220 && x0 < 900 ? -Math.sin(((x0 - 220) / 680) * Math.PI) * (60 - j * 8) : 0);
+          const wob = iced && x0 > 520 && j < 3 ? Math.sin(t * 12 + i * 3 + j) * (24 + (x0 - 520) * 0.08) : 0;
+          return <rect key={`${j}-${i}`} x={x0} y={base + wob} width={60} height={6} rx={3} fill={iced && x0 > 520 && j < 3 ? '#FF8A80' : '#7FD3FF'} opacity={0.85} />;
+        });
+      })}
+      {Array.from({length: 3}).map((_, j) =>
+        Array.from({length: 7}).map((__, i) => {
+          const k = ((t * 0.5 + i / 7) % 1);
+          const x0 = 60 + k * 960;
+          const yy = 860 + j * 40;
+          return <rect key={`b${j}-${i}`} x={x0} y={yy} width={60} height={6} rx={3} fill="#7FD3FF" opacity={0.6} />;
+        })
+      )}
+      <path d={wing} fill="#C9CED3" />
+      {iced &&
+        Array.from({length: 24}).map((_, i) => {
+          const x = 260 + i * 26;
+          const yTop = 700 - Math.sin(((x - 220) / 680) * Math.PI) * 52;
+          return <path key={i} d={`M ${x},${yTop} l 8,-14 l 8,14 Z`} fill="#FFFFFF" />;
+        })}
+      {/* 持ち上げる力の矢印 */}
+      <path d={`M 560,640 L 560,${iced ? 520 : 380}`} stroke={iced ? '#FF6B5E' : '#7FE0A0'} strokeWidth={22} />
+      <path d={`M 530,${iced ? 530 : 390} L 560,${iced ? 480 : 340} L 590,${iced ? 530 : 390} Z`} fill={iced ? '#FF6B5E' : '#7FE0A0'} />
+      <text x={700} y={iced ? 520 : 400} fontSize={46} fill={iced ? '#FF6B5E' : '#7FE0A0'}>{iced ? '持ち上げる力 ↓' : '持ち上げる力'}</text>
+      <text x={540} y={1060} textAnchor="middle" fontSize={50} fill="#EDE7DA">{iced ? '氷でざらざらの翼' : 'きれいな翼'}</text>
+    </g>
+  );
+};

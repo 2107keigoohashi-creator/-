@@ -1,0 +1,664 @@
+{
+ "title": "雪の日に、翼に氷がついていたら（前編）",
+ "bgm": {
+  "file": "assets/audio/bgm.mp3",
+  "volume": 0.12
+ },
+ "scenes": [
+  {
+   "narration": "雪の朝。北国の空港。",
+   "telop": "【雪の朝】の空港",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "dusk",
+    "snowWing": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "infoBox",
+     "text": "雪の朝\n出発の準備中",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "narration": "窓の外を見ると、翼の上に、白い雪が積もっていた。",
+   "telop": "翼に【白い雪】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "dusk",
+    "snowWing": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "expression": "surprised"
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0.5,
+     "zoom": 1.6,
+     "focusX": 230,
+     "focusY": 760
+    }
+   ]
+  },
+  {
+   "narration": "出発の時刻を過ぎても、飛行機は、動かない。",
+   "telop": "出発時刻を【過ぎても】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "dusk",
+    "snowWing": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "right"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "expression": "panic"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "infoBox",
+     "text": "出発予定 8:00\n現在 8:30",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "narration": "もう30分も遅れてる……早く飛んでよ。",
+   "telop": "「早く【飛んで】よ…」",
+   "background": "cabin",
+   "voice": "neighbor",
+   "bgProps": {
+    "sky": "dusk",
+    "snowWing": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "right"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "expression": "panic",
+     "talking": true,
+     "sweat": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "bubble",
+     "text": "早く飛んでよ…",
+     "x": 900,
+     "y": 760,
+     "at": 0.1,
+     "tail": "down"
+    }
+   ],
+   "reading": "もう、さんじゅっぷんも、おくれてる……はやく、とんでよ。"
+  },
+  {
+   "narration": "その時、窓の外に、長いアームのついた車が、やってきた。",
+   "telop": "【アームのついた車】が来た",
+   "background": "deiceTruck",
+   "bgProps": {},
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 40,
+     "opacity": 0.7
+    }
+   ]
+  },
+  {
+   "narration": "アームの先から、オレンジ色の液を、翼に、吹きつけ始めた。",
+   "telop": "【オレンジ色の液】を吹きつける",
+   "background": "deiceTruck",
+   "bgProps": {
+    "sprayAt": 0.5
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 40,
+     "opacity": 0.7
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/whoosh.wav",
+     "at": 0.5,
+     "volume": 0.4
+    }
+   ],
+   "reading": "アームのさきから、オレンジいろの、えきを、つばさに、ふきつけはじめた。"
+  },
+  {
+   "narration": "あれ、何してるの？",
+   "telop": "「何して【る】の？」",
+   "background": "cabin",
+   "voice": "you",
+   "bgProps": {
+    "sky": "dusk",
+    "snowWing": true,
+    "sprayAt": 0
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "expression": "surprised",
+     "talking": true
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 300,
+     "focusY": 800
+    }
+   ]
+  },
+  {
+   "narration": "これは、除氷。温めた液で、翼の雪や氷を、溶かして、落としているのだ。",
+   "telop": "ルール#1 これは【除氷】",
+   "background": "deiceTruck",
+   "bgProps": {
+    "sprayAt": -3
+   },
+   "overlays": [
+    {
+     "type": "ruleCard",
+     "text": "ルール#1",
+     "at": 0
+    },
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 40,
+     "opacity": 0.7
+    }
+   ],
+   "reading": "これは、じょひょう。あたためた、えきで、つばさの、ゆきや、こおりを、とかして、おとしているのだ。"
+  },
+  {
+   "narration": "翼は、上を流れる空気の力で、機体を、持ち上げている。",
+   "telop": "翼は【空気の力】で持ち上げる",
+   "background": "airflow",
+   "bgProps": {}
+  },
+  {
+   "narration": "ところが、表面に、紙やすりのような、ざらざらの氷がつくだけで、空気の流れが、乱れてしまう。",
+   "telop": "ざらざらの氷で【流れが乱れる】",
+   "background": "airflow",
+   "bgProps": {
+    "iced": true
+   }
+  },
+  {
+   "narration": "持ち上げる力は、最大で、3割も減ることがある。",
+   "telop": "持ち上げる力が【最大3割減】",
+   "background": "airflow",
+   "bgProps": {
+    "iced": true
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "最大 30％ ダウン",
+     "at": 0.4,
+     "y": 260,
+     "color": "#FF6B5E",
+     "size": 100
+    },
+    {
+     "type": "bigText",
+     "text": "（FAA AC 20-117）",
+     "at": 0.4,
+     "y": 1120,
+     "color": "#9AA1A8",
+     "size": 40
+    }
+   ],
+   "reading": "もちあげるちからは、さいだいで、さんわりも、へることがある。"
+  },
+  {
+   "narration": "だから、翼に雪や氷をつけたまま、飛んではいけない。",
+   "telop": "雪や氷をつけたまま【飛ばない】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "翼は きれいに",
+     "at": 0.4,
+     "y": 520,
+     "color": "#7FE0A0",
+     "size": 110
+    }
+   ]
+  },
+  {
+   "narration": "でも、除氷液の効き目は、ずっとは続かない。",
+   "telop": "ルール#2 効き目は【ずっと続かない】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "ruleCard",
+     "text": "ルール#2",
+     "at": 0
+    }
+   ],
+   "reading": "でも、じょひょうえきの、ききめは、ずっとは、つづかない。"
+  },
+  {
+   "narration": "雪が降り続くと、決められた時間を過ぎたところで、また、凍りはじめてしまう。",
+   "telop": "時間を過ぎると【また凍る】",
+   "background": "deiceTruck",
+   "bgProps": {},
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 40,
+     "opacity": 0.7
+    },
+    {
+     "type": "bigText",
+     "text": "効き目は 時間限定",
+     "at": 0.8,
+     "y": 300,
+     "color": "#F2C14E",
+     "size": 86
+    }
+   ]
+  },
+  {
+   "narration": "コックピット。佐藤機長は、窓から、翼の様子を、確かめていた。",
+   "telop": "機長が【翼を確かめる】",
+   "background": "cockpit",
+   "bgProps": {
+    "sky": "dusk"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "look": "left"
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "look": "right"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 40,
+     "opacity": 0.7
+    }
+   ]
+  },
+  {
+   "narration": "除氷から、もう、だいぶ時間がたちました。",
+   "telop": "「だいぶ【時間がたちました】」",
+   "background": "cockpit",
+   "voice": "takahashi",
+   "bgProps": {
+    "sky": "dusk"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "look": "right",
+     "talking": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 40,
+     "opacity": 0.7
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 300,
+     "focusY": 800
+    }
+   ],
+   "reading": "じょひょうから、もう、だいぶ、じかんがたちました。"
+  },
+  {
+   "narration": "翼に、また、雪が積もり始めている。もう一度、除氷しよう。",
+   "telop": "「もう一度、【除氷】しよう」",
+   "background": "cockpit",
+   "voice": "sato",
+   "bgProps": {
+    "sky": "dusk"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "talking": true
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "look": "right"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 40,
+     "opacity": 0.7
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 780,
+     "focusY": 800
+    }
+   ],
+   "reading": "つばさに、また、ゆきが、つもりはじめている。もういちど、じょひょうしよう。"
+  },
+  {
+   "narration": "機長です。安全のため、もう一度、除氷を行います。出発が遅れ、申し訳ありません。",
+   "telop": "「もう一度、除氷を【行います】」",
+   "background": "cabin",
+   "voice": "sato_pa",
+   "bgProps": {
+    "sky": "dusk",
+    "snowWing": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "up"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "up",
+     "expression": "panic"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "paIcon",
+     "text": "機長からの放送",
+     "at": 0.1
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/chime.wav",
+     "at": 0,
+     "volume": 0.5
+    }
+   ],
+   "reading": "きちょうです。あんぜんのため、もういちど、じょひょうを、おこないます。しゅっぱつがおくれ、もうしわけありません。"
+  },
+  {
+   "narration": "ええっ、また……？",
+   "telop": "「ええっ、【また】…？」",
+   "background": "cabin",
+   "voice": "neighbor",
+   "bgProps": {
+    "sky": "dusk",
+    "snowWing": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "right"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "expression": "panic",
+     "talking": true
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 820,
+     "focusY": 1000
+    }
+   ]
+  },
+  {
+   "narration": "でも……少しの雪で、本当に、飛べなくなるのかな。",
+   "telop": "「本当に【飛べなくなる】の？」",
+   "background": "cabin",
+   "voice": "you",
+   "bgProps": {
+    "sky": "dusk",
+    "snowWing": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "talking": true
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 500,
+     "focusY": 900
+    }
+   ]
+  },
+  {
+   "narration": "実は。翼の雪と氷が、原因のひとつになった、大きな事故があった。",
+   "telop": "雪と氷が原因の【大きな事故】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   },
+   "reading": "じつは。つばさの、ゆきと、こおりが、げんいんの、ひとつになった、おおきな、じこが、あった。"
+  },
+  {
+   "narration": "1982年1月。大雪の、アメリカの首都、ワシントン。",
+   "telop": "1982年1月 【ワシントン】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "1982年1月13日",
+     "at": 0.4,
+     "y": 520,
+     "color": "#FF6B5E",
+     "size": 100
+    },
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 40,
+     "opacity": 0.7
+    }
+   ],
+   "reading": "せんきゅうひゃくはちじゅうにねん、いちがつ。おおゆきの、アメリカのしゅと、ワシントン。"
+  },
+  {
+   "narration": "その日、何が起きたのか。後編に、つづく。",
+   "telop": "その日【何が起きた】のか",
+   "background": "black",
+   "camera": {
+    "from": 1.0,
+    "to": 1.0
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "後編につづく",
+     "at": 1.4,
+     "y": 560,
+     "color": "#FFFFFF",
+     "bg": "#1E1E1E"
+    }
+   ]
+  }
+ ]
+}
