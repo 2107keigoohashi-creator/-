@@ -1166,3 +1166,67 @@ export const Airflow: Background = ({layer, p}) => {
     </g>
   );
 };
+
+// 雪の誘導路で順番を待つ飛行機の列（横から）。snowAt から機体に雪が積もっていく
+export const TaxiLine: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (layer === 'front') return null;
+  const t = frame / fps;
+  const pile = Math.min(1, Math.max(0, (t - num(p.snowAt, 0)) / 3)) * num(p.pileMax, 1);
+  return (
+    <g>
+      <rect x={0} y={0} width={1080} height={1920} fill="#9AA6B2" />
+      <rect x={0} y={980} width={1080} height={940} fill="#E9EEF2" />
+      <rect x={0} y={1040} width={1080} height={90} fill="#B9C0C7" />
+      {[[-80, 0.7], [380, 0.85], [900, 1.0]].map(([x, s], i) => (
+        <g key={i} transform={`translate(${x}, ${960 + i * 10}) scale(${s})`}>
+          <Airliner x={0} y={0} rot={0} s={1} />
+          <path d="M -200,-44 L 170,-44 Q 230,-40 240,-20 L 170,-50 L -200,-50 Z" fill="#FFFFFF" opacity={i === 1 ? pile : 0.9} />
+          <path d="M -40,6 L -120,70 L -80,70 L 40,6 Z" fill="#FFFFFF" opacity={i === 1 ? pile * 0.9 : 0.8} />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+// 操縦席のパネルのアップ：エンジン防氷のスイッチ（OFF）
+export const AntiIceSwitch: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (layer === 'front') return null;
+  const t = frame / fps;
+  const blink = t >= num(p.markAt, 0.6) && Math.floor(t * 3) % 2 === 0;
+  return (
+    <g fontFamily="Noto Sans JP" fontWeight={900}>
+      <rect x={0} y={0} width={1080} height={1920} fill="#2B2F36" />
+      <rect x={140} y={420} width={800} height={560} rx={30} fill="#3A3F47" stroke="#555B64" strokeWidth={6} />
+      <text x={540} y={510} textAnchor="middle" fontSize={50} fill="#EDE7DA">ENG ANTI-ICE</text>
+      <text x={540} y={570} textAnchor="middle" fontSize={34} fill="#9AA1A8">エンジン防氷装置</text>
+      {[340, 740].map((x, i) => (
+        <g key={i}>
+          <circle cx={x} cy={760} r={80} fill="#22252B" stroke={blink ? '#FF6B5E' : '#555B64'} strokeWidth={8} />
+          <rect x={x - 14} y={760} width={28} height={110} rx={10} fill="#C9CED3" />
+          <text x={x} y={660} textAnchor="middle" fontSize={34} fill="#9AA1A8">ON</text>
+          <text x={x} y={930} textAnchor="middle" fontSize={40} fill={blink ? '#FF6B5E' : '#EDE7DA'}>OFF</text>
+        </g>
+      ))}
+    </g>
+  );
+};
+
+// 雪の夜の橋と川（シルエット）。事故を直接描かずに伝えるための背景
+export const BridgeRiver: Background = ({layer}) => {
+  if (layer === 'front') return null;
+  return (
+    <g>
+      <rect x={0} y={0} width={1080} height={1920} fill="#2A3140" />
+      <rect x={0} y={900} width={1080} height={1020} fill="#1C2230" />
+      <rect x={0} y={760} width={1080} height={40} fill="#3E4656" />
+      {[120, 380, 640, 900].map((x) => <rect key={x} x={x} y={800} width={40} height={130} fill="#3E4656" />)}
+      {Array.from({length: 6}).map((_, i) => (
+        <path key={i} d={`M 0,${980 + i * 70} q 135,-10 270,0 t 270,0 t 270,0 t 270,0`} stroke="#3A4558" strokeWidth={4} fill="none" />
+      ))}
+    </g>
+  );
+};

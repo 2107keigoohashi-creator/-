@@ -1,0 +1,494 @@
+{
+ "title": "雪の日に、翼に氷がついていたら（後編）",
+ "bgm": {
+  "file": "assets/audio/bgm.mp3",
+  "volume": 0.12
+ },
+ "scenes": [
+  {
+   "narration": "前編のあらすじ。雪の空港で、除氷液の効き目が切れかけ、機長は、もう一度除氷すると決めた。",
+   "telop": "【前編】のおさらい",
+   "background": "deiceTruck",
+   "bgProps": {
+    "sprayAt": 0.6
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    }
+   ],
+   "reading": "前編のあらすじ。雪の空港で、じょひょう液の効き目が切れかけ、機長は、もう一度じょひょうすると決めた。"
+  },
+  {
+   "narration": "少しの雪で、本当に飛べなくなるのか。1982年1月13日。大雪の、ワシントン。",
+   "telop": "1982年1月13日 【ワシントン】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    },
+    {
+     "type": "infoBox",
+     "text": "1982年1月13日\nエア・フロリダ90便",
+     "at": 0.3
+    }
+   ],
+   "reading": "すこしのゆきで、ほんとうに、とべなくなるのか。せんきゅうひゃくはちじゅうにねん、いちがつ、じゅうさんにち。おおゆきの、ワシントン。"
+  },
+  {
+   "narration": "エア・フロリダ90便は、除氷を終えたあと、離陸の順番を、長いあいだ待っていた。",
+   "telop": "除氷のあと【長く待った】",
+   "background": "taxiLine",
+   "bgProps": {
+    "snowAt": 0.5
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    }
+   ],
+   "reading": "エア・フロリダ90便は、じょひょうを終えたあと、離陸の順番を、長いあいだ待っていた。"
+  },
+  {
+   "narration": "当時の報道によると、最後の除氷から離陸まで、およそ50分。そのあいだも、雪は降り続いた。",
+   "telop": "除氷から離陸まで【約50分】",
+   "background": "taxiLine",
+   "bgProps": {
+    "snowAt": -5
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    },
+    {
+     "type": "bigText",
+     "text": "約50分",
+     "at": 0.6,
+     "y": 300,
+     "color": "#FF6B5E",
+     "size": 130
+    }
+   ],
+   "reading": "とうじの、ほうどうによると、さいごの、じょひょうから、りりくまで、およそ、ごじゅっぷん。そのあいだも、ゆきは、ふりつづいた。"
+  },
+  {
+   "narration": "翼には、また、雪と氷が、たまっていった。",
+   "telop": "翼に【また雪と氷】",
+   "background": "taxiLine",
+   "bgProps": {
+    "snowAt": -5
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0.4,
+     "zoom": 1.6,
+     "focusX": 420,
+     "focusY": 960
+    }
+   ]
+  },
+  {
+   "narration": "しかも、エンジンを氷から守る装置は、使われていなかった。",
+   "telop": "エンジンの【防氷装置】はOFF",
+   "background": "antiIceSwitch",
+   "bgProps": {
+    "markAt": 1.0
+   },
+   "reading": "しかも、エンジンを、こおりからまもる、そうちは、つかわれていなかった。"
+  },
+  {
+   "narration": "そのため、計器は、実際よりも、エンジンが強く回っているように、表示していた。",
+   "telop": "計器が【実際より強く】表示",
+   "background": "antiIceSwitch",
+   "bgProps": {
+    "markAt": -5
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "表示 > 本当の力",
+     "at": 0.6,
+     "y": 1080,
+     "color": "#F2C14E",
+     "size": 80
+    }
+   ]
+  },
+  {
+   "narration": "そして、機体は、雪と氷をつけたまま、滑走路を走り出した。",
+   "telop": "雪と氷をつけたまま【離陸へ】",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "night",
+    "speed": 200
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    }
+   ]
+  },
+  {
+   "narration": "離陸の途中で、計器のおかしさに、副操縦士は気づいた。でも、離陸は、続けられた。",
+   "telop": "異変に気づいても【離陸を続けた】",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "night",
+    "speed": 900
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    }
+   ]
+  },
+  {
+   "narration": "機体は、ほとんど上昇できなかった。",
+   "telop": "【上昇できなかった】",
+   "background": "skyPlane",
+   "bgProps": {
+    "sky": "night",
+    "pitch": 10
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    }
+   ]
+  },
+  {
+   "narration": "離陸から、およそ30秒後。機体は、ポトマック川にかかる橋に、ぶつかり、凍った川へ、落ちた。",
+   "telop": "橋にぶつかり【川へ】",
+   "background": "bridgeRiver",
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    }
+   ],
+   "reading": "りりくから、およそ、さんじゅうびょうご。きたいは、ポトマックがわにかかる、はしに、ぶつかり、こおった、かわへ、おちた。"
+  },
+  {
+   "narration": "機内の74人と、橋の上にいた4人が、亡くなった。助かったのは、5人だった。",
+   "telop": "【78人】が亡くなった",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "78人が死亡　5人が生還",
+     "at": 0.6,
+     "y": 520,
+     "color": "#FFFFFF",
+     "size": 80
+    }
+   ],
+   "reading": "きないの、ななじゅうよにんと、はしのうえにいた、よにんが、なくなった。たすかったのは、ごにんだった。"
+  },
+  {
+   "narration": "調査では、翼に雪と氷をつけたまま離陸したこと、防氷装置を使わなかったことなどが、原因とされた。",
+   "telop": "原因は【翼の雪と氷】など",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "NTSBが示した原因",
+     "items": [
+      "防氷装置を使わなかった",
+      "雪と氷をつけたまま離陸",
+      "離陸をやめなかった"
+     ],
+     "show": 3,
+     "at": 0.3,
+     "y": 320
+    }
+   ],
+   "reading": "調査では、翼に雪と氷をつけたまま離陸したこと、ぼうひょう装置を使わなかったことなどが、原因とされた。"
+  },
+  {
+   "narration": "この事故のあと、翼をきれいにしてから飛ぶ、という決まりは、より厳しく、守られるようになった。",
+   "telop": "【翼をきれいに】がより厳しく",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "ruleCard",
+     "text": "ルール#3",
+     "at": 0
+    },
+    {
+     "type": "bigText",
+     "text": "翼は きれいに",
+     "at": 1.4,
+     "y": 520,
+     "color": "#7FE0A0",
+     "size": 110
+    }
+   ],
+   "reading": "この事故の、あと、翼を、きれいにしてから、飛ぶ、という決まりは、より、厳しく、守られるように、なった。"
+  },
+  {
+   "narration": "物語に、もどろう。二度目の除氷が、終わった。",
+   "telop": "二度目の除氷が【終わった】",
+   "background": "deiceTruck",
+   "bgProps": {
+    "sprayAt": -5
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    }
+   ],
+   "reading": "物語に、もどろう。二度目のじょひょうが、終わった。"
+  },
+  {
+   "narration": "除氷の効き目が、切れる前に。機体は、すぐに、滑走路へ向かった。",
+   "telop": "効き目が切れる前に【すぐ出発】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "dusk",
+    "snowWing": false,
+    "ground": true,
+    "roll": 150,
+    "sprayK": 1
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left"
+    }
+   ],
+   "reading": "じょひょうの効き目が、切れる前に。機体は、すぐに、滑走路へ向かった。"
+  },
+  {
+   "narration": "そして、雪の中を、走り出し、ふわりと、浮き上がった。",
+   "telop": "雪の中を【離陸】",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "dusk",
+    "speed": 800
+   },
+   "overlays": [
+    {
+     "type": "snowfall",
+     "at": 0,
+     "count": 45,
+     "opacity": 0.7
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/roar.wav",
+     "at": 0.2,
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "narration": "雲を抜けると、まぶしい、青空だった。",
+   "telop": "雲を抜けて【青空】",
+   "background": "skyPlane",
+   "bgProps": {
+    "sky": "day",
+    "pitch": 6
+   }
+  },
+  {
+   "narration": "待って、よかったね。",
+   "telop": "「待って【よかった】ね」",
+   "background": "cabin",
+   "voice": "neighbor",
+   "bgProps": {
+    "sky": "day"
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "right",
+     "expression": "normal"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "expression": "closed",
+     "talking": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "bubble",
+     "text": "待ってよかったね",
+     "x": 800,
+     "y": 760,
+     "at": 0.1,
+     "tail": "down",
+     "size": 44
+    }
+   ]
+  },
+  {
+   "narration": "覚えておくのは、3つ。1つめ、雪の日の遅れは、安全のため。",
+   "telop": "①遅れは【安全のため】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "雪の日の飛行機",
+     "items": [
+      "雪の日の遅れは安全のため",
+      "翼の氷は少しでも危ない",
+      "除氷のあとは時間との勝負"
+     ],
+     "show": 1,
+     "at": 0.2,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "narration": "2つめ、翼の氷は、少しでも、危ない。",
+   "telop": "②翼の氷は【少しでも危ない】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "雪の日の飛行機",
+     "items": [
+      "雪の日の遅れは安全のため",
+      "翼の氷は少しでも危ない",
+      "除氷のあとは時間との勝負"
+     ],
+     "show": 2,
+     "at": 0,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "narration": "3つめ、除氷のあとは、時間との勝負。",
+   "telop": "③除氷のあとは【時間との勝負】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "雪の日の飛行機",
+     "items": [
+      "雪の日の遅れは安全のため",
+      "翼の氷は少しでも危ない",
+      "除氷のあとは時間との勝負"
+     ],
+     "show": 3,
+     "at": 0,
+     "y": 300
+    }
+   ],
+   "reading": "みっつめ、じょひょうのあとは、じかんとの、しょうぶ。"
+  },
+  {
+   "narration": "雪の日に待たされたら、思い出してほしい。それは、あなたを守るための時間だ。",
+   "telop": "待つのは【あなたを守る時間】",
+   "background": "black",
+   "camera": {
+    "from": 1.0,
+    "to": 1.0
+   },
+   "overlays": [
+    {
+     "type": "centerText",
+     "text": "おわり",
+     "at": 3.2,
+     "size": 96,
+     "cps": 12
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"text":"エアフロリダ90便は、じょひょうを終えたあと、離陸の順番を、長いあいだ待っていた。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}
