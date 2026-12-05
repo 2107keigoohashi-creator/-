@@ -236,6 +236,10 @@ export const Character: React.FC<{
     hand = (s) => [s * 46, -132];
     elbow = (s) => [s * 80, -110];
   }
+  if (spec.item === 'binoculars') {
+    hand = (s) => [s * 26, HEAD_Y + 6];
+    elbow = (s) => [s * 76, -170];
+  }
   if (spec.action === 'chest') {
     hand = (s) => [s * 18, -150];
     elbow = (s) => [s * 70, -120];
@@ -488,6 +492,15 @@ export const Character: React.FC<{
             <circle cx={0} cy={HEAD_Y} r={HEAD_R} fill={a.skin ?? SKIN} />
             <Hair a={a} />
             <Face expression={expression} look={spec.look ?? 'center'} blinking={blinking} mouthOpen={mouthOpen} sweat={!!spec.sweat} frame={frame} />
+            {spec.item === 'binoculars' && (
+            <g transform={`translate(0, ${HEAD_Y + 4})`}>
+              <rect x={-44} y={-20} width={38} height={40} rx={10} fill="#2A2D33" />
+              <rect x={6} y={-20} width={38} height={40} rx={10} fill="#2A2D33" />
+              <rect x={-8} y={-8} width={16} height={14} fill="#3A3E45" />
+              <circle cx={-25} cy={0} r={11} fill="#7FB3D1" />
+              <circle cx={25} cy={0} r={11} fill="#7FB3D1" />
+            </g>
+          )}
             {spec.mask && spec.maskKind === 'pilot' && t >= (spec.maskAt ?? 0) && (
               <g>
                 <path d={`M 34,${HEAD_Y + 40} C 90,${HEAD_Y + 90} 60,${HEAD_Y + 170} 110,${HEAD_Y + 230}`} stroke="#3A3E45" strokeWidth={10} fill="none" />

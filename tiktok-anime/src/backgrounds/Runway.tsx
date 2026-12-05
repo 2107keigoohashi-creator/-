@@ -2,7 +2,7 @@ import React from 'react';
 import {Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Background, bool, Grad, num, SKY, skyKind} from './common';
 
-export const Airliner: React.FC<{x: number; y: number; rot: number; s?: number}> = ({x, y, rot, s = 1}) => (
+export const Airliner: React.FC<{x: number; y: number; rot: number; s?: number; gear?: boolean}> = ({x, y, rot, s = 1, gear = true}) => (
   <g transform={`translate(${x}, ${y}) rotate(${rot}) scale(${s})`}>
     <path d="M -230,-10 Q -240,-40 -200,-44 L 170,-44 Q 240,-40 250,-6 Q 240,20 170,22 L -200,22 Q -236,18 -230,-10 Z" fill="#EDEAE3" />
     <path d="M -200,-44 L -250,-140 L -205,-140 L -150,-44 Z" fill="#5C7088" />
@@ -12,10 +12,14 @@ export const Airliner: React.FC<{x: number; y: number; rot: number; s?: number}>
     {Array.from({length: 12}).map((_, i) => (
       <circle key={i} cx={-160 + i * 28} cy={-20} r={6} fill="#5C7088" />
     ))}
+    {gear && (
+      <g>
     <line x1={-30} y1={22} x2={-30} y2={56} stroke="#3A3E45" strokeWidth={6} />
     <circle cx={-30} cy={60} r={9} fill="#2A2D33" />
     <line x1={170} y1={22} x2={170} y2={52} stroke="#3A3E45" strokeWidth={5} />
     <circle cx={170} cy={56} r={8} fill="#2A2D33" />
+      </g>
+    )}
   </g>
 );
 

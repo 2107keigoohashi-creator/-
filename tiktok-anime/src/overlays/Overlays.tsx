@@ -719,7 +719,33 @@ const Snowfall: React.FC<{o: Overlay}> = ({o}) => {
   );
 };
 
+// 車輪のランプ（NOSE / LEFT / RIGHT）。state: off / red / green。redAt から赤（点滅しない）
+const GearLights: React.FC<{o: Overlay}> = ({o}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = f / fps;
+  const p = useIn(6);
+  const state = t >= n(o.redAt, 0) ? s(o.state, 'red') : 'off';
+  const col = state === 'green' ? '#3DDC84' : state === 'red' ? '#FF4D3D' : '#3A3E45';
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: n(o.y, 300), display: 'flex', justifyContent: 'center', opacity: p}}>
+      <div style={{...font, background: '#121417', border: '8px solid #44484F', borderRadius: 24, padding: '20px 40px', textAlign: 'center'}}>
+        <div style={{color: '#9AA1A8', fontWeight: 900, fontSize: 34, letterSpacing: 4, marginBottom: 14}}>GEAR（車輪）</div>
+        <div style={{display: 'flex', gap: 34, justifyContent: 'center'}}>
+          {['NOSE', 'LEFT', 'RIGHT'].map((k) => (
+            <div key={k} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+              <div style={{width: 110, height: 110, borderRadius: 20, background: col, boxShadow: state === 'off' ? 'none' : `0 0 40px ${col}`}} />
+              <div style={{color: '#EDE7DA', fontWeight: 900, fontSize: 28}}>{k}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const SCREEN: Record<string, React.FC<{o: Overlay}>> = {
+  gearLights: GearLights,
   snowfall: Snowfall,
   speedo: Speedo,
   fog: Fog,

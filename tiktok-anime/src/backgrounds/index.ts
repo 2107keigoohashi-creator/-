@@ -2,7 +2,7 @@ import {Cabin} from './Cabin';
 import {CabinAisle} from './CabinAisle';
 import {Cockpit} from './Cockpit';
 import {Background} from './common';
-import {Approach, DoorPlug, EvacSlide, FuelTank, GlideMap, RiverDitch, Airflow, AntiIceSwitch, BridgeRiver, DeiceTruck, TaxiLine, RollSide, TireZone, V1Diagram, VestDanger, WheelSection, LabTest, LightningPlane, RampNose, FireHandle, PathDiagram, SeatGap, SfoDiagram, SkyPlane, StopBar, WeatherRadar} from './Emergency';
+import {Approach, DoorPlug, EvacSlide, FuelTank, GlideMap, RiverDitch, Airflow, AntiIceSwitch, HoldCircle, TowerView, BridgeRiver, DeiceTruck, TaxiLine, RollSide, TireZone, V1Diagram, VestDanger, WheelSection, LabTest, LightningPlane, RampNose, FireHandle, PathDiagram, SeatGap, SfoDiagram, SkyPlane, StopBar, WeatherRadar} from './Emergency';
 import {JapanMap} from './JapanMap';
 import {Black, CockpitDoor, NightRadio, Plain, YokeCloseup} from './Misc';
 import {Runway} from './Runway';
@@ -45,6 +45,8 @@ export const BACKGROUNDS: Record<string, Background> = {
   taxiLine: TaxiLine,
   antiIceSwitch: AntiIceSwitch,
   bridgeRiver: BridgeRiver,
+  holdCircle: HoldCircle,
+  towerView: TowerView,
   plain: Plain,
   black: Black,
 };

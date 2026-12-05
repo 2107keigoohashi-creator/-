@@ -1,0 +1,1 @@
+{"text":"その前に、空港の上を回って、燃料を減らす。機体を軽くし、火が出る危険を、小さくするためだ。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}

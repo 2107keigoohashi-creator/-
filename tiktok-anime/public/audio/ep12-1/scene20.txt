@@ -1,0 +1,1 @@
+{"text":"あなたも、頭を下げた。心臓の音が、聞こえる。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}

@@ -1230,3 +1230,72 @@ export const BridgeRiver: Background = ({layer}) => {
     </g>
   );
 };
+
+// 空港の上を回る（上から）。fuel で燃料の表示
+export const HoldCircle: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (layer === 'front') return null;
+  const t = frame / fps;
+  const cx = 540;
+  const cy = 700;
+  const a = t * 0.9;
+  const px = cx + Math.cos(a) * 340;
+  const py = cy + Math.sin(a) * 220;
+  const rot = (a * 180) / Math.PI + 180;
+  const night = bool(p.night, true);
+  return (
+    <g fontFamily="Noto Sans JP" fontWeight={900}>
+      <rect x={0} y={0} width={1080} height={1920} fill={night ? '#141B28' : '#5E6B57'} />
+      {Array.from({length: 40}).map((_, i) => (
+        <circle key={i} cx={(i * 211) % 1080} cy={180 + ((i * 337) % 1000)} r={4} fill="#F2C14E" opacity={0.35} />
+      ))}
+      <g transform={`translate(${cx}, ${cy}) rotate(-20)`}>
+        <rect x={-260} y={-26} width={520} height={52} fill="#3A3E45" />
+        {Array.from({length: 13}).map((_, i) => <circle key={i} cx={-250 + i * 42} cy={-30} r={5} fill="#F2E7A8" />)}
+        {Array.from({length: 13}).map((_, i) => <circle key={i} cx={-250 + i * 42} cy={30} r={5} fill="#F2E7A8" />)}
+      </g>
+      <ellipse cx={cx} cy={cy} rx={340} ry={220} fill="none" stroke="#7FD3FF" strokeWidth={5} strokeDasharray="16 14" opacity={0.6} />
+      <g transform={`translate(${px}, ${py}) rotate(${rot}) scale(1.3)`}>
+        <path d="M 0,-40 Q 7,-34 7,-18 L 7,-6 L 40,12 L 40,20 L 7,10 L 6,28 L 18,36 L 18,42 L 0,37 L -18,42 L -18,36 L -6,28 L -7,10 L -40,20 L -40,12 L -7,-6 L -7,-18 Q -7,-34 0,-40 Z" fill="#F4F1EA" stroke="#1B2433" strokeWidth={3} />
+      </g>
+    </g>
+  );
+};
+
+// 管制塔の窓から見た外（夜）。flyAt で車輪の出ていない機体が低く横切る。窓の手前に管制官を置ける
+export const TowerView: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  if (layer === 'front') {
+    return (
+      <g>
+        <rect x={0} y={1180} width={1080} height={740} fill="#2B2F36" />
+        <rect x={0} y={1160} width={1080} height={30} fill="#3A3F47" />
+        {[180, 520, 860].map((x) => <rect key={x} x={x - 90} y={1220} width={180} height={90} rx={10} fill="#1D252C" stroke="#3A7CA5" strokeWidth={3} />)}
+      </g>
+    );
+  }
+  const flyAt = num(p.flyAt, 0.5);
+  const k = Math.max(0, t - flyAt) / 3.2;
+  const x = -300 + k * 1700;
+  return (
+    <g>
+      <rect x={0} y={0} width={1080} height={1920} fill="#121826" />
+      <rect x={0} y={860} width={1080} height={320} fill="#1A2030" />
+      {Array.from({length: 18}).map((_, i) => <circle key={i} cx={30 + i * 60} cy={900} r={5} fill="#F2E7A8" />)}
+      {k > 0 && k < 1 && (
+        <g>
+          <ellipse cx={x + 80} cy={720} rx={140} ry={30} fill="#F2E7A8" opacity={0.15} />
+          <g transform={`translate(${x}, 700) scale(1.2)`}>
+            <Airliner x={0} y={0} rot={0} s={1} gear={false} />
+          </g>
+        </g>
+      )}
+      {/* 窓の枠 */}
+      {[0, 360, 720, 1080].map((x) => <rect key={x} x={x - 14} y={0} width={28} height={1180} fill="#2B2F36" />)}
+      <rect x={0} y={200} width={1080} height={24} fill="#2B2F36" />
+    </g>
+  );
+};
