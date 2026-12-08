@@ -1,0 +1,1 @@
+{"text":"2011年、11月1日。ポーランド航空、16便。アメリカから、ワルシャワへ向かう、大きな旅客機だ。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}

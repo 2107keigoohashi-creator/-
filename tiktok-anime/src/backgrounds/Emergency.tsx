@@ -103,9 +103,19 @@ export const SkyPlane: Background = ({layer, p}) => {
           return <circle key={i} cx={x - 40 - u * 520} cy={y + 40 - u * 40} r={18 + u * 50} fill="#6B6E73" opacity={0.5 * (1 - u)} />;
         })}
       <g transform={`translate(${x}, ${y}) scale(1.6)`}>
-        <Airliner x={0} y={0} rot={-2 - pitch} s={1} />
+        <Airliner x={0} y={0} rot={-2 - pitch} s={1} gear={!bool(p.gearUp)} />
       </g>
       {fire && <Flame x={x - 50} y={y + 80} s={1.1} t={t} />}
+      {bool(p.jets) &&
+        [[-1, -260], [1, 230]].map(([k, dy], i) => (
+          <g key={i} transform={`translate(${x + 120 * k + Math.sin(t * 1.5 + i) * 10}, ${y + dy}) scale(1.2)`}>
+            <path d="M -80,0 L 60,-8 L 90,0 L 60,8 Z" fill="#7C8794" />
+            <path d="M 0,-6 L -30,-40 L -10,-40 L 20,-6 Z" fill="#6B7684" />
+            <path d="M 0,6 L -30,40 L -10,40 L 20,6 Z" fill="#6B7684" />
+            <path d="M -70,-4 L -90,-26 L -78,-26 L -60,-4 Z" fill="#6B7684" />
+            <ellipse cx={45} cy={-5} rx={14} ry={5} fill="#3A4558" />
+          </g>
+        ))}
     </g>
   );
 };
@@ -928,9 +938,16 @@ export const RollSide: Background = ({layer, p}) => {
         const lx = 1200 - ((off * 0.6 + i * 120) % 1440);
         return <circle key={i} cx={lx} cy={1180} r={7} fill="#F2C14E" />;
       })}
-      <g transform={`translate(${x}, ${y}) scale(1.5)`}>
-        <Airliner x={0} y={0} rot={0} s={1} />
+      <g transform={`translate(${x}, ${y + (bool(p.belly) ? 60 : 0)}) scale(1.5)`}>
+        <Airliner x={0} y={0} rot={0} s={1} gear={!bool(p.belly)} />
       </g>
+      {bool(p.sparks) && t < num(p.sparksUntil, 99) &&
+        Array.from({length: 24}).map((_, i) => {
+          const u = (t * 2.2 + i / 24) % 1;
+          const sx = x - 60 - u * 520 + Math.sin(i * 7) * 40;
+          const sy = y + 93 - Math.sin(u * Math.PI) * (40 + (i % 5) * 18);
+          return <circle key={i} cx={sx} cy={sy} r={4 + (1 - u) * 5} fill={i % 3 ? '#FFD36E' : '#FF8A3D'} opacity={1 - u} />;
+        })}
       {hot && (
         <g>
           <circle cx={x - 45} cy={y + 90} r={30} fill="#FF5A3C" opacity={0.5 * glow} />

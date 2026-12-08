@@ -1,0 +1,1 @@
+{"text":"前編のあらすじ。車輪が出ないまま、飛行機は、胴体着陸をすることになった。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}

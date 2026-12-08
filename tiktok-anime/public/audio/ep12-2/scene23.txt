@@ -1,0 +1,1 @@
+{"text":"車輪がなくても、飛行機は、降りられる。最後まで、指示を聞くことが、命を守る。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}

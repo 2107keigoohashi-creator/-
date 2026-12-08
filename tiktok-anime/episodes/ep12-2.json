@@ -1,0 +1,507 @@
+{
+ "title": "着陸の前に、車輪が出なかったら（後編）",
+ "bgm": {
+  "file": "assets/audio/bgm.mp3",
+  "volume": 0.12
+ },
+ "scenes": [
+  {
+   "narration": "前編のあらすじ。車輪が出ないまま、飛行機は、胴体着陸をすることになった。",
+   "telop": "【前編】のおさらい",
+   "background": "holdCircle",
+   "bgProps": {}
+  },
+  {
+   "narration": "滑走路の横には、消防車が、ずらりと並んで待っていた。",
+   "telop": "消防車が【待っている】",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "night",
+    "belly": false,
+    "speed": 0,
+    "trucks": true
+   },
+   "reading": "かっそうろの、よこには、しょうぼうしゃが、ずらりと、ならんで、まっていた。"
+  },
+  {
+   "narration": "頭を下げて！頭を下げて！",
+   "telop": "「【頭を下げて】！」",
+   "background": "cabinAisle",
+   "voice": "misaki",
+   "bgProps": {
+    "murmur": true
+   },
+   "characters": [
+    {
+     "id": "misaki",
+     "x": 540,
+     "y": 1450,
+     "scale": 1.1,
+     "pose": "stand",
+     "talking": true,
+     "expression": "panic",
+     "action": "stop"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "bubble",
+     "text": "頭を下げて！",
+     "x": 540,
+     "y": 820,
+     "at": 0.1,
+     "tail": "down"
+    }
+   ]
+  },
+  {
+   "narration": "あなたは、前の座席に手をつき、ぎゅっと、目を閉じた。",
+   "telop": "ぎゅっと【目を閉じた】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "action": "brace",
+     "at": -5
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "action": "brace",
+     "at": -5
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/heartbeat.wav",
+     "at": 0,
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "narration": "機体のお腹が、滑走路に、触れた。",
+   "telop": "お腹が【滑走路に触れた】",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "night",
+    "belly": true,
+    "speed": 600,
+    "sparks": true
+   },
+   "shake": [
+    {
+     "at": 0.2,
+     "duration": 3,
+     "amp": 18
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/crunch.wav",
+     "at": 0.2,
+     "volume": 0.8
+    },
+    {
+     "file": "assets/audio/rattle.wav",
+     "at": 0.4,
+     "volume": 0.5,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "narration": "ガガガガッという、大きな音。窓の外に、オレンジ色の火花が、飛び散る。",
+   "telop": "【火花】が飛び散る",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "night",
+    "belly": true,
+    "speed": 500,
+    "brakeAt": 0.5,
+    "sparks": true
+   },
+   "shake": [
+    {
+     "at": 0,
+     "duration": 3,
+     "amp": 14
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/rattle.wav",
+     "at": 0,
+     "volume": 0.5,
+     "loop": true
+    }
+   ],
+   "reading": "ガガガガッという、大きな音。窓の外に、オレンジいろの火花が、飛び散る。"
+  },
+  {
+   "narration": "機体は、長く、まっすぐ滑って……止まった。",
+   "telop": "滑って……【止まった】",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "night",
+    "belly": true,
+    "speed": 300,
+    "brakeAt": 0,
+    "sparks": true,
+    "sparksUntil": 1.4
+   },
+   "shake": [
+    {
+     "at": 0,
+     "duration": 1.4,
+     "amp": 10
+    }
+   ]
+  },
+  {
+   "narration": "一瞬の、静けさ。",
+   "telop": "一瞬の【静けさ】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "night",
+    "ground": true,
+    "dim": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "action": "brace",
+     "at": -5,
+     "expression": "closed"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "action": "brace",
+     "at": -5,
+     "expression": "closed"
+    }
+   ]
+  },
+  {
+   "narration": "ベルトを外して！荷物は置いて！こちらへ！",
+   "telop": "「荷物は【置いて】！」",
+   "background": "cabinAisle",
+   "voice": "misaki",
+   "bgProps": {
+    "murmur": true,
+    "exit": true
+   },
+   "characters": [
+    {
+     "id": "misaki",
+     "x": 540,
+     "y": 1450,
+     "scale": 1.1,
+     "pose": "stand",
+     "talking": true,
+     "expression": "panic",
+     "action": "reach",
+     "reachArm": "right",
+     "reachAngle": -70,
+     "tag": false
+    }
+   ],
+   "overlays": [
+    {
+     "type": "noSign",
+     "kind": "bag",
+     "at": 0.6
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/evac_horn.wav",
+     "at": 0,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "narration": "ドアが開き、脱出スライドが、ふくらんだ。",
+   "telop": "【脱出スライド】がふくらんだ",
+   "background": "evacSlide",
+   "bgProps": {
+    "sky": "night",
+    "sliding": false
+   }
+  },
+  {
+   "narration": "あなたは、何も持たずに、スライドに飛び乗った。",
+   "telop": "何も持たずに【飛び乗った】",
+   "background": "evacSlide",
+   "bgProps": {
+    "sky": "night",
+    "sliding": true,
+    "youAt": 0.8
+   }
+  },
+  {
+   "narration": "乗っていた人は、全員、無事に外へ出た。",
+   "telop": "【全員】無事に外へ",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "night",
+    "belly": true,
+    "speed": 0,
+    "trucks": true,
+    "mist": true
+   }
+  },
+  {
+   "narration": "実は、これと同じことが、本当に起きている。",
+   "telop": "実際に【起きた】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "実話",
+     "at": 0.3,
+     "y": 560,
+     "color": "#F2C14E",
+     "size": 140
+    }
+   ]
+  },
+  {
+   "narration": "2011年11月1日。ポーランド航空16便。アメリカから、ワルシャワへ向かう、大きな旅客機だ。",
+   "telop": "2011年11月1日 【ポーランド航空16便】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "infoBox",
+     "text": "2011年11月1日\nLOTポーランド航空16便",
+     "at": 0.2
+    },
+    {
+     "type": "bigText",
+     "text": "ボーイング767",
+     "at": 1.2,
+     "y": 560,
+     "color": "#FFFFFF",
+     "size": 70
+    }
+   ],
+   "reading": "2011年、11月1日。ポーランド航空、16便。アメリカから、ワルシャワへ向かう、大きな旅客機だ。"
+  },
+  {
+   "narration": "着陸の前に、車輪が出ないと分かり、空港の上を回りながら、準備をした。",
+   "telop": "車輪が出ず【上空で準備】",
+   "background": "holdCircle",
+   "bgProps": {}
+  },
+  {
+   "narration": "空軍の戦闘機が、横に並んで飛び、車輪が出ていないことを、外から確かめた。",
+   "telop": "【戦闘機】が外から確認",
+   "background": "skyPlane",
+   "bgProps": {
+    "sky": "day",
+    "jets": true,
+    "gearUp": true
+   },
+   "reading": "くうぐんの、せんとうきが、よこにならんでとび、しゃりんが、でていないことを、そとから、たしかめた。"
+  },
+  {
+   "narration": "そして、機長は、胴体着陸を、成功させた。乗っていた231人は、全員、けがはなかった。",
+   "telop": "【231人全員】けがなし",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "day",
+    "speed": 400,
+    "belly": true,
+    "brakeAt": 0.6,
+    "sparks": true,
+    "sparksUntil": 2.5
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "231人 全員けがなし",
+     "at": 2.0,
+     "y": 300,
+     "color": "#1E1E1E",
+     "bg": "#F2C14E",
+     "size": 86
+    }
+   ],
+   "reading": "そして、きちょうは、どうたいちゃくりくを、せいこうさせた。のっていた、にひゃくさんじゅういちにんは、ぜんいん、けがはなかった。"
+  },
+  {
+   "narration": "調査では、油圧の漏れで、車輪を出す力がなくなっていた。",
+   "telop": "原因①【油圧の漏れ】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "① 油圧の漏れ",
+     "at": 0.4,
+     "y": 480,
+     "color": "#FFFFFF",
+     "size": 90
+    }
+   ],
+   "reading": "調査では、油圧の漏れで、車輪を出す力が、なくなっていた。"
+  },
+  {
+   "narration": "さらに、予備の方法に使う、電気の回路ブレーカーが、切れていたことが、分かった。",
+   "telop": "原因②【回路ブレーカーが切れていた】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "① 油圧の漏れ",
+     "at": 0,
+     "y": 480,
+     "color": "#FFFFFF",
+     "size": 90
+    },
+    {
+     "type": "bigText",
+     "text": "② 予備の回路ブレーカーOFF",
+     "at": 0.8,
+     "y": 700,
+     "color": "#FF6B5E",
+     "size": 58
+    }
+   ],
+   "reading": "さらに、よびのほうほうに、つかう、でんきの、かいろブレーカーが、きれていたことが、わかった。"
+  },
+  {
+   "narration": "覚えておくのは、3つ。1つめ、機長の放送を、よく聞く。",
+   "telop": "①【放送】をよく聞く",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "胴体着陸のときは",
+     "items": [
+      "放送をよく聞く",
+      "衝撃に備える姿勢",
+      "荷物を持たずにすぐ逃げる"
+     ],
+     "show": 1,
+     "at": 0.2,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "narration": "2つめ、衝撃に備える姿勢を、とる。",
+   "telop": "②衝撃に備える【姿勢】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "胴体着陸のときは",
+     "items": [
+      "放送をよく聞く",
+      "衝撃に備える姿勢",
+      "荷物を持たずにすぐ逃げる"
+     ],
+     "show": 2,
+     "at": 0,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "narration": "3つめ、止まったら、荷物を持たずに、すぐ逃げる。",
+   "telop": "③荷物を持たずに【すぐ逃げる】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "胴体着陸のときは",
+     "items": [
+      "放送をよく聞く",
+      "衝撃に備える姿勢",
+      "荷物を持たずにすぐ逃げる"
+     ],
+     "show": 3,
+     "at": 0,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "narration": "車輪がなくても、飛行機は、降りられる。最後まで、指示を聞くことが、命を守る。",
+   "telop": "最後まで【指示を聞く】",
+   "background": "black",
+   "camera": {
+    "from": 1.0,
+    "to": 1.0
+   },
+   "overlays": [
+    {
+     "type": "centerText",
+     "text": "おわり",
+     "at": 3.2,
+     "size": 96,
+     "cps": 12
+    }
+   ]
+  }
+ ]
+}
