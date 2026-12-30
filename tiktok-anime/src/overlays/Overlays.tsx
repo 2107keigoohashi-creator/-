@@ -651,7 +651,7 @@ const Fog: React.FC<{o: Overlay}> = ({o}) => {
   const k = interpolate(t, [0, 0.15, 0.15 + n(o.clear, 2.5)], [0, n(o.max, 0.9), n(o.min, 0.3)], {extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{opacity: k}}>
-      <AbsoluteFill style={{background: 'rgba(236,238,240,0.75)'}} />
+      <AbsoluteFill style={{background: s(o.color, 'rgba(236,238,240,0.75)')}} />
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         {Array.from({length: 14}).map((_, i) => {
           const x = ((i * 173 + t * (30 + (i % 4) * 14)) % 1300) - 110;

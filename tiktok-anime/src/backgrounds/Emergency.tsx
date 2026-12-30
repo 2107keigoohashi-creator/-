@@ -1316,3 +1316,109 @@ export const TowerView: Background = ({layer, p}) => {
     </g>
   );
 };
+
+// 機内後方のトイレのドア。alarmAt で赤いランプと煙探知機の警報、smokeAt からドアのすき間から煙、open でドアが開く
+export const LavDoor: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const smokeAt = num(p.smokeAt, 99);
+  const alarmAt = num(p.alarmAt, 99);
+  const on = t >= alarmAt && Math.floor(t * 4) % 2 === 0;
+  const open = bool(p.open);
+  if (layer === 'front') {
+    return t >= smokeAt ? (
+      <g>
+        {Array.from({length: 12}).map((_, i) => {
+          const u = ((t - smokeAt) * 0.45 + i / 12) % 1;
+          const sx = 540 + (i % 2 ? 1 : -1) * (open ? 120 : 60) * u + Math.sin(i * 3 + t) * 30;
+          const sy = (open ? 700 : 900) - u * 600;
+          return <circle key={i} cx={sx} cy={sy} r={30 + u * 120} fill="#DADCDF" opacity={0.55 * (1 - u)} />;
+        })}
+      </g>
+    ) : null;
+  }
+  return (
+    <g>
+      <rect x={0} y={0} width={1080} height={1920} fill="#E3DED4" />
+      <path d="M 0,0 L 1080,0 L 1080,260 Q 540,330 0,260 Z" fill="#EFEAE1" />
+      {/* 側面のギャレー */}
+      <rect x={0} y={300} width={200} height={880} fill="#CFC8BB" />
+      <rect x={880} y={300} width={200} height={880} fill="#CFC8BB" />
+      {/* トイレのドア */}
+      <rect x={300} y={330} width={480} height={850} rx={16} fill="#BFB8AA" />
+      {open ? (
+        <g>
+          <rect x={330} y={360} width={420} height={820} fill="#3A3E45" />
+          <rect x={430} y={900} width={220} height={180} rx={30} fill="#D9D9D9" />
+          <rect x={330} y={400} width={60} height={780} fill="#BFB8AA" />
+        </g>
+      ) : (
+        <g>
+          <rect x={330} y={360} width={420} height={810} rx={10} fill="#D8D2C6" />
+          <line x1={540} y1={380} x2={540} y2={1160} stroke="#B3AB9C" strokeWidth={6} />
+          <rect x={680} y={740} width={40} height={90} rx={10} fill="#8A8F98" />
+        </g>
+      )}
+      {/* ランプ */}
+      <rect x={420} y={250} width={240} height={60} rx={14} fill={on ? '#FF4D3D' : '#5A3A36'} />
+      <text x={540} y={292} textAnchor="middle" fontSize={34} fontWeight={900} fill="#FFFFFF" fontFamily="Noto Sans JP">LAVATORY</text>
+      {on && <rect x={0} y={0} width={1080} height={1920} fill="#FF4D3D" opacity={0.06} />}
+      <rect x={0} y={1180} width={1080} height={740} fill="#857B6E" />
+    </g>
+  );
+};
+
+// 天井の煙探知機のアップ。煙が近づくと赤く点滅
+export const SmokeDetector: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (layer === 'front') return null;
+  const t = frame / fps;
+  const at = num(p.alarmAt, 1.0);
+  const on = t >= at && Math.floor(t * 4) % 2 === 0;
+  return (
+    <g fontFamily="Noto Sans JP" fontWeight={900}>
+      <rect x={0} y={0} width={1080} height={1920} fill="#2B2F36" />
+      <rect x={0} y={0} width={1080} height={520} fill="#E9E4DA" />
+      <ellipse cx={540} cy={520} rx={220} ry={70} fill="#F4F1EA" stroke="#B9B3A6" strokeWidth={6} />
+      <rect x={380} y={430} width={320} height={90} rx={30} fill="#F4F1EA" stroke="#B9B3A6" strokeWidth={6} />
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={440 + i * 44} y={470} width={24} height={8} rx={4} fill="#B9B3A6" />)}
+      <circle cx={660} cy={500} r={14} fill={on ? '#FF4D3D' : '#7A2E2A'} />
+      {on && <circle cx={660} cy={500} r={40} fill="#FF4D3D" opacity={0.35} />}
+      {Array.from({length: 8}).map((_, i) => {
+        const u = (t * 0.4 + i / 8) % 1;
+        return <circle key={i} cx={440 + (i % 4) * 70} cy={1100 - u * 500} r={40 + u * 60} fill="#C9CBCF" opacity={0.5 * (1 - u)} />;
+      })}
+      <text x={540} y={760} textAnchor="middle" fontSize={56} fill="#EDE7DA">煙探知機</text>
+    </g>
+  );
+};
+
+// トイレのゴミ箱の断面。heatAt で中が熱くなり、自動で消火剤が出る
+export const WasteBin: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (layer === 'front') return null;
+  const t = frame / fps;
+  const at = num(p.heatAt, 1.0);
+  const fire = t >= at && t < at + 1.0;
+  const spray = t >= at + 0.6;
+  return (
+    <g fontFamily="Noto Sans JP" fontWeight={900}>
+      <rect x={0} y={0} width={1080} height={1920} fill="#1E2A3C" />
+      <path d="M 300,500 L 780,500 L 740,1100 L 340,1100 Z" fill="#C9CED3" stroke="#9AA1A8" strokeWidth={8} />
+      <path d="M 330,520 L 750,520 L 715,1080 L 365,1080 Z" fill="#3A3E45" />
+      {[0, 1, 2, 3].map((i) => <rect key={i} x={390 + i * 80} y={900 + (i % 2) * 40} width={70} height={120} rx={10} fill="#E9E4DA" transform={`rotate(${i * 9 - 12}, ${420 + i * 80}, 960)`} />)}
+      <rect x={500} y={520} width={80} height={60} rx={10} fill="#E53935" />
+      <text x={540} y={460} textAnchor="middle" fontSize={40} fill="#EDE7DA">自動の消火器</text>
+      {fire && <path d="M 470,1000 Q 500,880 540,950 Q 570,860 610,1000 Z" fill="#F08A3C" />}
+      {spray &&
+        Array.from({length: 14}).map((_, i) => {
+          const u = ((t - at - 0.6) * 1.6 + i / 14) % 1;
+          return <circle key={i} cx={540 + Math.sin(i * 2.3) * 160 * u} cy={580 + u * 440} r={10 + u * 18} fill="#F4F4F2" opacity={0.85 * (1 - u * 0.6)} />;
+        })}
+      <text x={540} y={360} textAnchor="middle" fontSize={50} fill="#F2C14E">トイレのゴミ箱（断面）</text>
+    </g>
+  );
+};

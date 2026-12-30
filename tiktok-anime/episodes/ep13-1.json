@@ -1,0 +1,651 @@
+{
+ "title": "機内のトイレから、煙が出たら（前編）",
+ "bgm": {
+  "file": "assets/audio/bgm.mp3",
+  "volume": 0.12
+ },
+ "scenes": [
+  {
+   "narration": "夜の便。離陸して、2時間がたった。",
+   "telop": "離陸から【2時間】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "infoBox",
+     "text": "夜の便\n離陸から2時間",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "narration": "後ろのほうで、ひとりの男性が、トイレに入っていった。",
+   "telop": "男性が【トイレに入った】",
+   "background": "lavDoor",
+   "bgProps": {}
+  },
+  {
+   "narration": "数分後。",
+   "telop": "",
+   "background": "lavDoor",
+   "bgProps": {
+    "alarmAt": 0.3
+   },
+   "se": [
+    {
+     "file": "assets/audio/fire_bell.wav",
+     "at": 0.3,
+     "volume": 0.5
+    }
+   ],
+   "subtitles": false
+  },
+  {
+   "narration": "ピーッという、高い警報音。トイレのドアのすき間から、白い煙が出てきた。",
+   "telop": "ドアのすき間から【白い煙】",
+   "background": "lavDoor",
+   "bgProps": {
+    "alarmAt": 0,
+    "smokeAt": 0.8
+   },
+   "se": [
+    {
+     "file": "assets/audio/fire_bell.wav",
+     "at": 0,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "narration": "健太くん、コックピットに連絡して！消火器を持ってくる！",
+   "telop": "「【コックピット】に連絡して！」",
+   "background": "lavDoor",
+   "voice": "misaki",
+   "bgProps": {
+    "alarmAt": -5,
+    "smokeAt": -5
+   },
+   "characters": [
+    {
+     "id": "misaki",
+     "x": 220,
+     "y": 1190,
+     "scale": 0.95,
+     "pose": "stand",
+     "look": "right",
+     "tag": true,
+     "talking": true,
+     "expression": "panic"
+    },
+    {
+     "id": "kenta",
+     "x": 880,
+     "y": 1190,
+     "scale": 0.95,
+     "pose": "stand",
+     "look": "left",
+     "tag": true,
+     "expression": "panic"
+    }
+   ],
+   "reading": "けんたくん、コックピットに、れんらくして！しょうかきを、もってくる！"
+  },
+  {
+   "narration": "機内のトイレには、煙を感じて鳴る、煙探知機がついている。",
+   "telop": "ルール#1 トイレには【煙探知機】",
+   "background": "smokeDetector",
+   "bgProps": {
+    "alarmAt": 0.8
+   },
+   "overlays": [
+    {
+     "type": "ruleCard",
+     "text": "ルール#1",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "narration": "アメリカでは、1985年から、旅客機のトイレに付けることが、決められている。",
+   "telop": "1985年から【義務】に",
+   "background": "smokeDetector",
+   "bgProps": {
+    "alarmAt": -5
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "1985年〜 義務",
+     "at": 0.6,
+     "y": 920,
+     "color": "#F2C14E",
+     "size": 96
+    }
+   ],
+   "reading": "アメリカでは、せんきゅうひゃくはちじゅうごねんから、りょかくきのトイレに、つけることが、きめられている。"
+  },
+  {
+   "narration": "ゴミ箱の中にも、熱くなると、自動で消火剤が出る仕組みが、ついている。",
+   "telop": "ゴミ箱にも【自動の消火器】",
+   "background": "wasteBin",
+   "bgProps": {
+    "heatAt": 1.2
+   }
+  },
+  {
+   "narration": "お客様、ドアを開けてください！",
+   "telop": "「ドアを【開けて】ください！」",
+   "background": "lavDoor",
+   "voice": "misaki",
+   "bgProps": {
+    "alarmAt": -5,
+    "smokeAt": -5
+   },
+   "characters": [
+    {
+     "id": "misaki",
+     "x": 220,
+     "y": 1190,
+     "scale": 0.95,
+     "pose": "stand",
+     "look": "right",
+     "tag": false,
+     "talking": true,
+     "expression": "panic",
+     "item": "extinguisher",
+     "action": "reach",
+     "reachArm": "right",
+     "reachAngle": -20
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/thud.wav",
+     "at": 0.4,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "narration": "中から出てきた男性は、たばこを、こっそり吸っていたのだった。",
+   "telop": "こっそり【たばこ】を吸っていた",
+   "background": "lavDoor",
+   "bgProps": {
+    "alarmAt": -5,
+    "smokeAt": -5,
+    "open": true
+   },
+   "characters": [
+    {
+     "id": "p1",
+     "x": 760,
+     "y": 1190,
+     "scale": 0.95,
+     "pose": "stand",
+     "look": "left",
+     "expression": "panic",
+     "sweat": true,
+     "tag": false
+    },
+    {
+     "id": "misaki",
+     "x": 220,
+     "y": 1190,
+     "scale": 0.95,
+     "pose": "stand",
+     "look": "right",
+     "tag": false,
+     "item": "extinguisher",
+     "expression": "surprised"
+    }
+   ]
+  },
+  {
+   "narration": "機内でのたばこは、法律で禁止されている。トイレの煙探知機に、いたずらするのも、違法だ。",
+   "telop": "ルール#2 機内は【全面禁煙】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "ruleCard",
+     "text": "ルール#2",
+     "at": 0
+    },
+    {
+     "type": "bigText",
+     "text": "機内は 全面禁煙",
+     "at": 1.4,
+     "y": 520,
+     "color": "#FF6B5E",
+     "size": 100
+    }
+   ],
+   "reading": "きないでの、たばこは、ほうりつで、きんしされている。トイレの、けむりたんちきに、いたずらするのも、いほうだ。"
+  },
+  {
+   "narration": "美咲は、消火器で、トイレの中を、すばやく消火した。",
+   "telop": "消火器で【すばやく消火】",
+   "background": "lavDoor",
+   "bgProps": {
+    "alarmAt": -5,
+    "smokeAt": -5,
+    "open": true
+   },
+   "characters": [
+    {
+     "id": "misaki",
+     "x": 300,
+     "y": 1190,
+     "scale": 0.95,
+     "pose": "stand",
+     "look": "right",
+     "tag": false,
+     "item": "extinguisher",
+     "expression": "panic",
+     "action": "reach",
+     "reachArm": "right",
+     "reachAngle": -10
+    }
+   ],
+   "overlays": [
+    {
+     "type": "spray",
+     "x": 420,
+     "y": 930,
+     "angle": -20,
+     "at": 0.3
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/whoosh.wav",
+     "at": 0.3,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "narration": "それでも、こげたにおいと煙が、客室に広がっていく。",
+   "telop": "煙が【客室に広がる】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "right",
+     "expression": "panic"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "expression": "panic",
+     "sweat": true
+    }
+   ],
+   "overlays": [
+    {
+     "type": "fog",
+     "at": 0,
+     "clear": 2.0,
+     "max": 0.45,
+     "min": 0.3,
+     "color": "rgba(150,152,156,0.6)"
+    },
+    {
+     "type": "zawa",
+     "x": 820,
+     "y": 700,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "narration": "立って、逃げたほうがいいの……？",
+   "telop": "「立って【逃げた】ほうが…？」",
+   "background": "cabin",
+   "voice": "you",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "right",
+     "expression": "panic",
+     "talking": true,
+     "sweat": true
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "expression": "panic"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "fog",
+     "at": 0,
+     "clear": 2.0,
+     "max": 0.45,
+     "min": 0.3,
+     "color": "rgba(150,152,156,0.6)"
+    }
+   ]
+  },
+  {
+   "narration": "座ったままで！頭を、低くしてください！",
+   "telop": "「頭を【低く】してください！」",
+   "background": "cabinAisle",
+   "voice": "kenta",
+   "bgProps": {
+    "murmur": true
+   },
+   "characters": [
+    {
+     "id": "kenta",
+     "x": 540,
+     "y": 1450,
+     "scale": 1.1,
+     "pose": "stand",
+     "talking": true,
+     "expression": "panic",
+     "action": "stop",
+     "tag": false
+    }
+   ],
+   "overlays": [
+    {
+     "type": "fog",
+     "at": 0,
+     "clear": 2.0,
+     "max": 0.45,
+     "min": 0.3,
+     "color": "rgba(150,152,156,0.6)"
+    }
+   ],
+   "reading": "すわったままで！あたまを、ひくくしてください！"
+  },
+  {
+   "narration": "煙は、上へたまる。姿勢を低くすると、きれいな空気を、吸うことができる。",
+   "telop": "ルール#3 煙の中は【姿勢を低く】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "ruleCard",
+     "text": "ルール#3",
+     "at": 0
+    },
+    {
+     "type": "bigText",
+     "text": "煙は上 ・ 空気は下",
+     "at": 1.4,
+     "y": 520,
+     "color": "#7FD3FF",
+     "size": 90
+    }
+   ],
+   "reading": "けむりは、うえへたまる。しせいをひくくすると、きれいなくうきを、すうことが、できる。"
+  },
+  {
+   "narration": "あなたは、頭を下げ、そでで、口と鼻をおさえた。",
+   "telop": "そでで【口と鼻を押さえる】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "action": "brace",
+     "at": 0.2
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "action": "brace",
+     "at": 0.4
+    }
+   ],
+   "overlays": [
+    {
+     "type": "fog",
+     "at": 0,
+     "clear": 2.0,
+     "max": 0.45,
+     "min": 0.3,
+     "color": "rgba(150,152,156,0.6)"
+    }
+   ]
+  },
+  {
+   "narration": "コックピットでは、佐藤機長が、すぐに決めた。",
+   "telop": "機長が【すぐに決めた】",
+   "background": "cockpit",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right"
+    }
+   ]
+  },
+  {
+   "narration": "一番近い空港に、降りる。",
+   "telop": "「一番近い空港に【降りる】」",
+   "background": "cockpit",
+   "voice": "sato",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "talking": true
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right"
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 780,
+     "focusY": 800
+    }
+   ],
+   "reading": "いちばんちかい、くうこうに、おりる。"
+  },
+  {
+   "narration": "火が消えたように見えても、壁の裏で、燃え続けていることがある。だから、急いで降りるのだ。",
+   "telop": "消えて見えても【壁の裏で燃える】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "見えない火に 注意",
+     "at": 0.8,
+     "y": 520,
+     "color": "#F2C14E",
+     "size": 90
+    }
+   ],
+   "reading": "ひがきえたように、みえても、かべのうらで、もえつづけていることがある。だから、いそいで、おりるのだ。"
+  },
+  {
+   "narration": "機体は、高度を下げ始めた。",
+   "telop": "【高度を下げ】始めた",
+   "background": "skyPlane",
+   "bgProps": {
+    "sky": "night",
+    "pitch": -5
+   },
+   "overlays": [
+    {
+     "type": "altitude",
+     "from": 33000,
+     "to": 28000,
+     "changeAt": 0.4,
+     "duration": 3,
+     "y": 260
+    }
+   ]
+  },
+  {
+   "narration": "実は。トイレの火から始まった、大きな事故があった。",
+   "telop": "トイレの火から【大きな事故】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   }
+  },
+  {
+   "narration": "1983年6月。エア・カナダ797便。",
+   "telop": "1983年6月 【エア・カナダ797便】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "1983年 エア・カナダ797便",
+     "at": 0.4,
+     "y": 520,
+     "color": "#FF6B5E",
+     "size": 66
+    }
+   ],
+   "reading": "せんきゅうひゃくはちじゅうさんねん、ろくがつ。エア・カナダ、ななひゃくきゅうじゅうななびん。"
+  },
+  {
+   "narration": "その夜、何が起きたのか。後編に、つづく。",
+   "telop": "その夜【何が起きた】のか",
+   "background": "black",
+   "camera": {
+    "from": 1.0,
+    "to": 1.0
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "後編につづく",
+     "at": 1.4,
+     "y": 560,
+     "color": "#FFFFFF",
+     "bg": "#1E1E1E"
+    }
+   ]
+  }
+ ]
+}
