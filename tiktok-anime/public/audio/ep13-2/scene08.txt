@@ -1,0 +1,1 @@
+{"text":"たまっていた熱と煙に、外の空気が入りこみ、燃え広がったのだ。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}

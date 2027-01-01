@@ -1422,3 +1422,29 @@ export const WasteBin: Background = ({layer, p}) => {
     </g>
   );
 };
+
+// 客室の壁の断面。壁の裏で火が広がる（spreadAt から右へ）。天井と壁の内側は見えない
+export const HiddenFire: Background = ({layer, p}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (layer === 'front') return null;
+  const t = frame / fps;
+  const k = Math.min(1, Math.max(0, (t - num(p.spreadAt, 0.5)) / 4));
+  return (
+    <g fontFamily="Noto Sans JP" fontWeight={900}>
+      <rect x={0} y={0} width={1080} height={1920} fill="#1E2430" />
+      {/* 外板と内装のあいだの空間 */}
+      <path d="M 80,420 Q 540,260 1000,420 L 1000,1100 L 80,1100 Z" fill="#3A3E45" />
+      <path d="M 140,480 Q 540,340 940,480 L 940,1040 L 140,1040 Z" fill="#E9E4DA" />
+      <text x={540} y={760} textAnchor="middle" fontSize={44} fill="#8A8F98">客室（乗客から見える側）</text>
+      {/* 壁の裏の火 */}
+      {Array.from({length: 16}).map((_, i) => {
+        const x = 120 + (i / 15) * 820 * k;
+        const y = 440 - Math.sin(((x - 80) / 920) * Math.PI) * 140 + 30;
+        const f = 0.7 + 0.3 * Math.sin(t * 10 + i);
+        return <path key={i} d={`M ${x - 18},${y + 20} Q ${x},${y - 40 * f} ${x + 18},${y + 20} Z`} fill={i % 2 ? '#F08A3C' : '#F6B640'} opacity={k > 0 ? 0.95 : 0} />;
+      })}
+      <text x={540} y={330} textAnchor="middle" fontSize={46} fill="#FF6B5E" opacity={k}>壁と天井の裏で 火が広がる</text>
+    </g>
+  );
+};

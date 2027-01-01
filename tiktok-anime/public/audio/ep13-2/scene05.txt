@@ -1,0 +1,1 @@
+{"text":"しかも火は、壁と天井の裏を、伝って広がっていった。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}

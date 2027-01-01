@@ -1,0 +1,431 @@
+{
+ "title": "機内のトイレから、煙が出たら（後編）",
+ "bgm": {
+  "file": "assets/audio/bgm.mp3",
+  "volume": 0.12
+ },
+ "scenes": [
+  {
+   "narration": "前編のあらすじ。トイレから煙が出て、機長は、一番近い空港に降りると決めた。",
+   "telop": "【前編】のおさらい",
+   "background": "lavDoor",
+   "bgProps": {
+    "alarmAt": 0,
+    "smokeAt": 0
+   }
+  },
+  {
+   "narration": "1983年6月2日。アメリカの上空を飛ぶ、エア・カナダ797便。",
+   "telop": "1983年6月2日 【797便】",
+   "background": "skyPlane",
+   "bgProps": {
+    "sky": "night"
+   },
+   "overlays": [
+    {
+     "type": "infoBox",
+     "text": "1983年6月2日\nエア・カナダ797便",
+     "at": 0.2
+    }
+   ],
+   "reading": "せんきゅうひゃくはちじゅうさんねん、ろくがつ、ふつか。アメリカのじょうくうをとぶ、エア・カナダ、ななひゃくきゅうじゅうななびん。"
+  },
+  {
+   "narration": "後ろのトイレのあたりで、火が出た。原因は、今も、はっきり分かっていない。",
+   "telop": "トイレのあたりで【火】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "火の原因は 不明",
+     "at": 0.8,
+     "y": 520,
+     "color": "#F2C14E",
+     "size": 90
+    }
+   ]
+  },
+  {
+   "narration": "当時は、トイレに、煙探知機がなかった。火は、しばらく気づかれないまま、燃え続けたとされる。",
+   "telop": "当時は【煙探知機がなかった】",
+   "background": "smokeDetector",
+   "bgProps": {
+    "alarmAt": 99
+   }
+  },
+  {
+   "narration": "しかも火は、壁と天井の裏を、伝って広がっていった。",
+   "telop": "【壁と天井の裏】で広がる",
+   "background": "hiddenFire",
+   "bgProps": {
+    "spreadAt": 0.4
+   }
+  },
+  {
+   "narration": "機体は、シンシナティの空港に、緊急着陸した。",
+   "telop": "シンシナティに【緊急着陸】",
+   "background": "runway",
+   "bgProps": {
+    "sky": "night",
+    "landAt": 2.0
+   },
+   "reading": "きたいは、シンシナティのくうこうに、きんきゅうちゃくりくした。"
+  },
+  {
+   "narration": "ところが、ドアを開けて、1分から1分半ほどで、機内が、一気に炎に包まれた。",
+   "telop": "ドアを開けて【1分〜1分半】で",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "フラッシュオーバー",
+     "at": 1.6,
+     "y": 520,
+     "color": "#FF6B5E",
+     "size": 96
+    }
+   ],
+   "reading": "ところが、ドアをあけて、いっぷんから、いっぷんはんほどで、きないが、いっきに、ほのおに、つつまれた。"
+  },
+  {
+   "narration": "たまっていた熱と煙に、外の空気が入りこみ、燃え広がったのだ。",
+   "telop": "外の空気で【一気に燃え広がる】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   }
+  },
+  {
+   "narration": "乗っていた46人のうち、23人が、亡くなった。",
+   "telop": "【46人のうち23人】が死亡",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "46人中 23人が死亡",
+     "at": 0.5,
+     "y": 520,
+     "color": "#FFFFFF",
+     "size": 90
+    }
+   ],
+   "reading": "乗っていた、46人の、うち、23人が、亡くなった。"
+  },
+  {
+   "narration": "この事故などをきっかけに、機内の火や煙への対策が、大きく変わった。",
+   "telop": "ルール#4 対策が【大きく変わった】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "ruleCard",
+     "text": "ルール#4",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "narration": "トイレの煙探知機。ゴミ箱の自動の消火器。そして、床で光る、誘導灯。",
+   "telop": "煙探知機・自動消火器・【床の誘導灯】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "事故のあとに広まった対策",
+     "items": [
+      "トイレの煙探知機",
+      "ゴミ箱の自動消火器",
+      "床で光る誘導灯"
+     ],
+     "show": 3,
+     "at": 0.2,
+     "y": 320
+    }
+   ],
+   "reading": "トイレの、けむりたんちき。ゴミばこの、じどうの、しょうかき。そして、ゆかでひかる、ゆうどうとう。"
+  },
+  {
+   "narration": "煙で天井の明かりが見えなくても、床の光をたどれば、出口にたどり着ける。",
+   "telop": "床の光で【出口へ】",
+   "background": "cabinAisle",
+   "bgProps": {
+    "exit": true,
+    "dark": true,
+    "floorLights": true,
+    "lightsAt": 0.6
+   },
+   "overlays": [
+    {
+     "type": "fog",
+     "at": 0,
+     "clear": 0.1,
+     "max": 0.2,
+     "min": 0.18,
+     "color": "rgba(150,152,156,0.6)"
+    }
+   ]
+  },
+  {
+   "narration": "物語に、もどろう。機体は、近くの空港に、無事に着陸した。",
+   "telop": "近くの空港に【無事に着陸】",
+   "background": "runway",
+   "bgProps": {
+    "sky": "night",
+    "landAt": 2.0
+   }
+  },
+  {
+   "narration": "火は、広がっていなかった。それでも、念のため、全員が外に出ることになった。",
+   "telop": "念のため【全員が外へ】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "night",
+    "ground": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "up"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "up"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "fog",
+     "at": 0,
+     "clear": 0.1,
+     "max": 0.35,
+     "min": 0.3,
+     "color": "rgba(150,152,156,0.6)"
+    }
+   ]
+  },
+  {
+   "narration": "煙で、天井の明かりが、ぼんやりとしか見えない。",
+   "telop": "天井の明かりが【見えない】",
+   "background": "cabinAisle",
+   "bgProps": {
+    "exit": true,
+    "dark": true
+   },
+   "overlays": [
+    {
+     "type": "fog",
+     "at": 0,
+     "clear": 0.1,
+     "max": 0.2,
+     "min": 0.18,
+     "color": "rgba(150,152,156,0.6)"
+    }
+   ]
+  },
+  {
+   "narration": "姿勢を低くして！床の光をたどってください！",
+   "telop": "「【床の光】をたどって！」",
+   "background": "cabinAisle",
+   "voice": "misaki",
+   "bgProps": {
+    "exit": true,
+    "dark": true,
+    "floorLights": true,
+    "lightsAt": 0.3
+   },
+   "characters": [
+    {
+     "id": "misaki",
+     "x": 540,
+     "y": 1450,
+     "scale": 1.1,
+     "pose": "stand",
+     "talking": true,
+     "expression": "panic",
+     "action": "reach",
+     "reachArm": "right",
+     "reachAngle": -70,
+     "tag": false
+    }
+   ],
+   "overlays": [
+    {
+     "type": "fog",
+     "at": 0,
+     "clear": 0.1,
+     "max": 0.2,
+     "min": 0.18,
+     "color": "rgba(150,152,156,0.6)"
+    }
+   ],
+   "reading": "しせいをひくくして！ゆかのひかりを、たどってください！"
+  },
+  {
+   "narration": "あなたは、かがんだまま、光の線にそって、出口へ進んだ。",
+   "telop": "かがんで【光の線にそって】",
+   "background": "cabinAisle",
+   "bgProps": {
+    "exit": true,
+    "dark": true,
+    "floorLights": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 560,
+     "y": 1500,
+     "scale": 1.1,
+     "pose": "kneel",
+     "look": "up",
+     "expression": "panic",
+     "tag": false,
+     "move": {
+      "y": 1400,
+      "scale": 0.9,
+      "at": 0.3,
+      "duration": 3
+     }
+    }
+   ],
+   "overlays": [
+    {
+     "type": "fog",
+     "at": 0,
+     "clear": 0.1,
+     "max": 0.2,
+     "min": 0.18,
+     "color": "rgba(150,152,156,0.6)"
+    }
+   ]
+  },
+  {
+   "narration": "外の空気。乗客は、全員、無事だった。",
+   "telop": "乗客は【全員無事】",
+   "background": "rollSide",
+   "bgProps": {
+    "sky": "night",
+    "speed": 0,
+    "trucks": true
+   }
+  },
+  {
+   "narration": "覚えておくのは、3つ。1つめ、トイレで、たばこは、絶対に吸わない。",
+   "telop": "①トイレで【たばこは吸わない】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "機内で煙が出たら",
+     "items": [
+      "トイレでたばこは吸わない",
+      "煙を見たらすぐCAへ",
+      "姿勢を低く、床の光をたどる"
+     ],
+     "show": 1,
+     "at": 0.2,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "narration": "2つめ、煙や、こげたにおいに気づいたら、すぐに、客室乗務員へ。",
+   "telop": "②すぐに【客室乗務員へ】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "機内で煙が出たら",
+     "items": [
+      "トイレでたばこは吸わない",
+      "煙を見たらすぐCAへ",
+      "姿勢を低く、床の光をたどる"
+     ],
+     "show": 2,
+     "at": 0,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "narration": "3つめ、煙の中では、姿勢を低くして、床の光をたどる。",
+   "telop": "③姿勢を低く【床の光をたどる】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "機内で煙が出たら",
+     "items": [
+      "トイレでたばこは吸わない",
+      "煙を見たらすぐCAへ",
+      "姿勢を低く、床の光をたどる"
+     ],
+     "show": 3,
+     "at": 0,
+     "y": 300
+    }
+   ]
+  },
+  {
+   "narration": "足もとの小さな光は、あの日の教訓から、生まれた光だ。",
+   "telop": "足もとの光は【教訓から生まれた】",
+   "background": "black",
+   "camera": {
+    "from": 1.0,
+    "to": 1.0
+   },
+   "overlays": [
+    {
+     "type": "centerText",
+     "text": "おわり",
+     "at": 3.0,
+     "size": 96,
+     "cps": 12
+    }
+   ]
+  }
+ ]
+}

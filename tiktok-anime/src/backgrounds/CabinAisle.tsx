@@ -1,6 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {Background, bool, Grad} from './common';
+import {Background, bool, num, Grad} from './common';
 
 const HAIR = ['#3A3330', '#5A463A', '#2E2926', '#8C8984', '#6B4E3A'];
 const SHIRT = ['#8E6F6A', '#6F8A7A', '#A08B6A', '#7A7F99', '#9A7C8E'];
@@ -9,8 +9,28 @@ const SHIRT = ['#8E6F6A', '#6F8A7A', '#A08B6A', '#7A7F99', '#9A7C8E'];
 export const CabinAisle: Background = ({layer, p}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  if (layer === 'front') return null;
   const t = frame / fps;
+  if (layer === 'front') {
+    // dark で暗く（煙で天井の明かりが見えない）、floorLights で床の誘導灯が光る
+    const lightsAt = num(p.lightsAt, 0);
+    const lit = bool(p.floorLights) && t >= lightsAt;
+    return (
+      <g>
+        {bool(p.dark) && <rect x={0} y={0} width={1080} height={1920} fill="#0E1118" opacity={0.55} />}
+        {lit &&
+          Array.from({length: 14}).map((_, i) => {
+            const k = i / 13;
+            const glow = 0.6 + 0.4 * Math.sin(t * 6 - i * 0.6);
+            return (
+              <g key={i}>
+                <circle cx={440 - k * 440} cy={1000 + k * 920} r={8 + k * 14} fill="#F2E27A" opacity={glow} />
+                <circle cx={640 + k * 440} cy={1000 + k * 920} r={8 + k * 14} fill="#F2E27A" opacity={glow} />
+              </g>
+            );
+          })}
+      </g>
+    );
+  }
   const murmur = bool(p.murmur);
 
   const rows = [0, 1, 2, 3, 4];
