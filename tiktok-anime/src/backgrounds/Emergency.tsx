@@ -104,6 +104,18 @@ export const SkyPlane: Background = ({layer, p}) => {
         })}
       <g transform={`translate(${x}, ${y}) scale(1.6)`}>
         <Airliner x={0} y={0} rot={-2 - pitch} s={1} gear={!bool(p.gearUp)} />
+        {p.ratAt !== undefined && t >= num(p.ratAt, 0) && (() => {
+          const k = Math.min(1, (t - num(p.ratAt, 0)) / 0.6);
+          const spin = t * 30;
+          return (
+            <g transform={`translate(20, ${22 + k * 30})`}>
+              <line x1={0} y1={-30 * k} x2={0} y2={0} stroke="#8A9098" strokeWidth={4} />
+              <circle r={4} fill="#3A3E45" />
+              <ellipse rx={26} ry={4} fill="#E8692E" transform={`rotate(${spin * 57})`} />
+              <ellipse rx={26} ry={4} fill="#E8692E" transform={`rotate(${spin * 57 + 90})`} />
+            </g>
+          );
+        })()}
       </g>
       {fire && <Flame x={x - 50} y={y + 80} s={1.1} t={t} />}
       {bool(p.jets) &&
@@ -755,14 +767,22 @@ export const GlideMap: Background = ({layer, p}) => {
         <rect key={i} x={(i % 8) * 140 + 10} y={Math.floor(i / 8) * 170 + 150} width={110} height={130} rx={8} fill="#7A8270" opacity={0.6} />
       ))}
       {/* 大きな川（縦に流れる） */}
-      <path d="M 220,0 Q 300,500 240,900 Q 180,1300 300,1920 L 520,1920 Q 400,1300 460,900 Q 520,500 440,0 Z" fill="#4E7FA0" />
+      {!bool(p.noRiver) && <path d="M 220,0 Q 300,500 240,900 Q 180,1300 300,1920 L 520,1920 Q 400,1300 460,900 Q 520,500 440,0 Z" fill="#4E7FA0" />}
+      {p.altLabel !== undefined && (
+        <g>
+          <g transform="translate(300, 860) rotate(10)">
+            <rect x={-120} y={-18} width={240} height={36} fill="#3A3E45" />
+          </g>
+          <text x={300} y={800} textAnchor="middle" fontSize={44} fontWeight={900} fill="#F2C14E" fontFamily="Noto Sans JP">{String(p.altLabel)}</text>
+        </g>
+      )}
       {/* 空港（右上） */}
       <g transform="translate(860, 330) rotate(-20)">
         <rect x={-150} y={-24} width={300} height={48} fill="#3A3E45" />
         <rect x={-150} y={-2} width={300} height={4} fill="#E9E4DA" />
       </g>
-      <text x={860} y={250} textAnchor="middle" fontSize={44} fontWeight={900} fill="#F4F1EA" fontFamily="Noto Sans JP">空港</text>
-      <text x={420} y={560} textAnchor="middle" fontSize={56} fontWeight={900} fill="#F4F1EA" fontFamily="Noto Sans JP">川</text>
+      <text x={860} y={250} textAnchor="middle" fontSize={44} fontWeight={900} fill="#F4F1EA" fontFamily="Noto Sans JP">{String(p.airportLabel ?? '空港')}</text>
+      {!bool(p.noRiver) && <text x={420} y={560} textAnchor="middle" fontSize={56} fontWeight={900} fill="#F4F1EA" fontFamily="Noto Sans JP">川</text>}
       {ka > 0 && (
         <g>
           <path d={`M ${plane[0]},${plane[1]} Q 900,800 860,360`} stroke="#FF6B5E" strokeWidth={10} fill="none" strokeDasharray="20 16" pathLength={1} opacity={0.9} />
@@ -773,7 +793,7 @@ export const GlideMap: Background = ({layer, p}) => {
           <text x={840} y={780} textAnchor="middle" fontSize={44} fontWeight={900} fill="#FFFFFF" fontFamily="Noto Sans JP" opacity={ka}>届かない</text>
         </g>
       )}
-      {kr > 0 && <path d={`M ${plane[0]},${plane[1]} Q 420,1000 360,${1000 + 300 * kr}`} stroke="#7FE0A0" strokeWidth={12} fill="none" strokeDasharray="20 14" />}
+      {kr > 0 && <path d={p.altLabel !== undefined ? `M ${plane[0]},${plane[1]} Q 420,${1000 - 80 * kr} ${620 - 320 * kr},${1000 - 140 * kr}` : `M ${plane[0]},${plane[1]} Q 420,1000 360,${1000 + 300 * kr}`} stroke="#7FE0A0" strokeWidth={12} fill="none" strokeDasharray="20 14" />}
       <PlaneTop x={plane[0]} y={plane[1]} />
     </g>
   );

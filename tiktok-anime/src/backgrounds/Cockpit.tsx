@@ -1,6 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {Background, Cloud, Grad, SKY, skyKind} from './common';
+import {Background, bool, num, Cloud, Grad, SKY, skyKind} from './common';
 
 // 計器（PFD）の簡略表現
 const Pfd: React.FC<{x: number; y: number; w: number; h: number; roll: number}> = ({x, y, w, h, roll}) => (
@@ -59,6 +59,16 @@ export const Cockpit: Background = ({layer, p}) => {
             <rect x={-16} y={-14} width={32} height={22} rx={6} fill="#8B9096" />
           </g>
         ))}
+        {/* dark: 電気が止まり、計器が消える（darkAt 秒から）。予備の小さな計器だけ光る */}
+        {bool(p.dark) && t >= num(p.darkAt, 0) && (
+          <g>
+            <rect x={-20} y={0} width={1120} height={1940} fill="#05070B" opacity={0.5} />
+            {[70, 290, 590, 810].map((x) => <rect key={x} x={x} y={1350} width={200} height={170} fill="#0B0D11" />)}
+            <rect x={512} y={1372} width={56} height={56} rx={8} fill="#1D2A22" />
+            <circle cx={540} cy={1400} r={20} fill="none" stroke="#7FE0A0" strokeWidth={4} />
+            <line x1={522} y1={1400} x2={558} y2={1400} stroke="#7FE0A0" strokeWidth={4} />
+          </g>
+        )}
       </g>
     );
   }

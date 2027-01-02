@@ -1,0 +1,782 @@
+{
+ "title": "空の上で、燃料がなくなったら（前編）",
+ "bgm": {
+  "file": "assets/audio/bgm.mp3",
+  "volume": 0.12
+ },
+ "scenes": [
+  {
+   "narration": "夜の便。高さは、およそ1万2千メートル。",
+   "telop": "高度【1万2千メートル】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "infoBox",
+     "text": "夜の便\n高度 41,000ft",
+     "at": 0.2
+    }
+   ],
+   "reading": "よるのびん。たかさは、およそ、いちまん、にせんメートル。"
+  },
+  {
+   "narration": "実はこの日、燃料の量を示す計器が、故障していた。",
+   "telop": "燃料の計器が【故障】",
+   "background": "cockpit",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "FUEL QTY ---",
+     "at": 0.5,
+     "y": 520,
+     "color": "#F2C14E",
+     "size": 80
+    }
+   ]
+  },
+  {
+   "narration": "そこで出発前に、積んだ燃料の量を、手で計算していた。",
+   "telop": "燃料の量を【手で計算】",
+   "background": "plain",
+   "bgProps": {
+    "from": "#2A3142",
+    "to": "#1A1F2B"
+   },
+   "overlays": [
+    {
+     "type": "checklist",
+     "title": "出発前の計算",
+     "items": [
+      "燃料の量を手で計算",
+      "計算どおり積んだはず"
+     ],
+     "show": 2,
+     "at": 0.3,
+     "y": 360
+    }
+   ]
+  },
+  {
+   "narration": "その時、警告音が、鳴った。",
+   "telop": "【警告音】",
+   "background": "cockpit",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "expression": "surprised"
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right",
+     "expression": "surprised"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "alarm",
+     "text": "FUEL PRESS L",
+     "at": 0.3,
+     "y": 520
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/fire_bell.wav",
+     "at": 0.3,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "narration": "左の燃料ポンプの、圧力が、低いです！",
+   "telop": "「燃料の【圧力が低い】！」",
+   "background": "cockpit",
+   "voice": "takahashi",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right",
+     "talking": true,
+     "expression": "panic"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "alarm",
+     "text": "FUEL PRESS L",
+     "at": 0,
+     "y": 520
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 300,
+     "focusY": 800
+    }
+   ],
+   "reading": "ひだりの、ねんりょうポンプの、あつりょくが、ひくいです！"
+  },
+  {
+   "narration": "燃料は、足りているはずだが……",
+   "telop": "「足りているはずだが…」",
+   "background": "cockpit",
+   "voice": "sato",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "talking": true,
+     "expression": "panic"
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right"
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 780,
+     "focusY": 800
+    }
+   ]
+  },
+  {
+   "narration": "すぐに、右側も。そして、左のエンジンが、止まった。",
+   "telop": "【左のエンジン】が止まった",
+   "background": "skyPlane",
+   "bgProps": {
+    "sky": "night",
+    "gearUp": true
+   },
+   "overlays": [
+    {
+     "type": "alarm",
+     "text": "L ENG FAIL",
+     "at": 1.6,
+     "y": 300
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/fire_bell.wav",
+     "at": 1.6,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "narration": "近くの空港へ、向かう。",
+   "telop": "「近くの空港へ【向かう】」",
+   "background": "cockpit",
+   "voice": "sato",
+   "bgProps": {
+    "sky": "night"
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "talking": true
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right"
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 780,
+     "focusY": 800
+    }
+   ]
+  },
+  {
+   "narration": "数分後。もう片方のエンジンも、止まった。",
+   "telop": "もう片方も【止まった】",
+   "background": "cockpit",
+   "bgProps": {
+    "sky": "night",
+    "dark": true,
+    "darkAt": 1.8
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "expression": "surprised"
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right",
+     "expression": "surprised"
+    }
+   ],
+   "se": [
+    {
+     "file": "assets/audio/thud.wav",
+     "at": 1.8,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "narration": "客室の明かりが、消えた。エンジンの音も、消えた。",
+   "telop": "明かりと音が【消えた】",
+   "background": "cabin",
+   "bgProps": {
+    "sky": "night",
+    "dim": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "up",
+     "expression": "panic"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "up",
+     "expression": "panic"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "zawa",
+     "x": 820,
+     "y": 700,
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "narration": "なに……？真っ暗……",
+   "telop": "「【真っ暗】…」",
+   "background": "cabin",
+   "voice": "neighbor",
+   "bgProps": {
+    "sky": "night",
+    "dim": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "right",
+     "expression": "panic"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "left",
+     "expression": "panic",
+     "talking": true,
+     "sweat": true
+    }
+   ]
+  },
+  {
+   "narration": "コックピットの画面も、ほとんど消えた。残ったのは、小さな、予備の計器だけ。",
+   "telop": "残ったのは【予備の計器】だけ",
+   "background": "cockpit",
+   "bgProps": {
+    "sky": "night",
+    "dark": true,
+    "darkAt": -5
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "expression": "panic"
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right",
+     "expression": "panic"
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0.8,
+     "zoom": 2.0,
+     "focusX": 540,
+     "focusY": 1300
+    }
+   ],
+   "reading": "コックピットのがめんも、ほとんど、きえた。のこったのは、ちいさな、よびの、けいきだけ。"
+  },
+  {
+   "narration": "その時、機体のお腹から、小さなプロペラが、飛び出した。",
+   "telop": "お腹から【小さなプロペラ】",
+   "background": "skyPlane",
+   "bgProps": {
+    "sky": "night",
+    "ratAt": 1.0,
+    "gearUp": true
+   },
+   "cuts": [
+    {
+     "at": 0.6,
+     "zoom": 2.2,
+     "focusX": 560,
+     "focusY": 920
+    }
+   ]
+  },
+  {
+   "narration": "ラムエア・タービン。風の力で回り、操縦に必要な、最低限の力を作る。",
+   "telop": "ルール#1 非常用の風車【RAT】",
+   "background": "skyPlane",
+   "bgProps": {
+    "sky": "night",
+    "ratAt": -5,
+    "gearUp": true
+   },
+   "overlays": [
+    {
+     "type": "ruleCard",
+     "text": "ルール#1",
+     "at": 0
+    },
+    {
+     "type": "bigText",
+     "text": "RAT（ラット）",
+     "at": 1.4,
+     "y": 300,
+     "color": "#F2C14E",
+     "size": 96
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 2.2,
+     "focusX": 560,
+     "focusY": 920
+    }
+   ],
+   "reading": "ラムエア、タービン。風の力で回り、操縦に必要な、最低限の力を作る。"
+  },
+  {
+   "narration": "エンジンが止まっても、飛行機は、すぐには落ちない。高さを使って、すべるように、飛べる。",
+   "telop": "ルール#2 すぐには【落ちない】",
+   "background": "skyPlane",
+   "bgProps": {
+    "sky": "night",
+    "pitch": -3,
+    "ratAt": -5,
+    "gearUp": true
+   },
+   "overlays": [
+    {
+     "type": "ruleCard",
+     "text": "ルール#2",
+     "at": 0
+    },
+    {
+     "type": "altitude",
+     "from": 35000,
+     "to": 30000,
+     "changeAt": 1.6,
+     "duration": 3,
+     "y": 260
+    }
+   ]
+  },
+  {
+   "narration": "空港まで、届くか、計算しろ。",
+   "telop": "「届くか【計算しろ】」",
+   "background": "cockpit",
+   "voice": "sato",
+   "bgProps": {
+    "sky": "night",
+    "dark": true,
+    "darkAt": -5
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "talking": true
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right"
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 780,
+     "focusY": 800
+    }
+   ]
+  },
+  {
+   "narration": "だめです。高さが、足りません。",
+   "telop": "「高さが【足りません】」",
+   "background": "cockpit",
+   "voice": "takahashi",
+   "bgProps": {
+    "sky": "night",
+    "dark": true,
+    "darkAt": -5
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right",
+     "talking": true,
+     "expression": "panic"
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.4,
+     "focusX": 300,
+     "focusY": 800
+    }
+   ]
+  },
+  {
+   "narration": "大きな空港までは、届かない。",
+   "telop": "大きな空港には【届かない】",
+   "background": "glideMap",
+   "bgProps": {
+    "airportAt": 0.4,
+    "noRiver": true,
+    "airportLabel": "大きな空港"
+   }
+  },
+  {
+   "narration": "機長です。エンジンが、止まりました。緊急着陸の、準備をします。",
+   "telop": "「緊急着陸の【準備】をします」",
+   "background": "cabin",
+   "voice": "sato_pa",
+   "bgProps": {
+    "sky": "night",
+    "dim": true
+   },
+   "characters": [
+    {
+     "id": "you",
+     "x": 600,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "up",
+     "expression": "panic"
+    },
+    {
+     "id": "neighbor",
+     "x": 930,
+     "y": 1330,
+     "scale": 1.3,
+     "pose": "sit",
+     "seat": "cabin",
+     "belt": true,
+     "look": "up",
+     "expression": "panic"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "paIcon",
+     "text": "機長からの放送",
+     "at": 0.1
+    }
+   ],
+   "reading": "きちょうです。エンジンが、とまりました。きんきゅうちゃくりくの、じゅんびをします。"
+  },
+  {
+   "narration": "機長！近くに、昔、空軍の基地だった、滑走路があります！",
+   "telop": "「昔の【空軍基地】があります！」",
+   "background": "cockpit",
+   "voice": "takahashi",
+   "bgProps": {
+    "sky": "night",
+    "dark": true,
+    "darkAt": -5
+   },
+   "characters": [
+    {
+     "id": "sato",
+     "x": 780,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "left"
+    },
+    {
+     "id": "takahashi",
+     "x": 300,
+     "y": 1120,
+     "scale": 1.15,
+     "pose": "sit",
+     "seat": "pilot",
+     "yoke": true,
+     "hold": true,
+     "look": "right",
+     "talking": true,
+     "expression": "surprised"
+    }
+   ],
+   "cuts": [
+    {
+     "at": 0,
+     "zoom": 1.3,
+     "focusX": 540,
+     "focusY": 800
+    }
+   ],
+   "reading": "きちょう！ちかくに、むかし、くうぐんの、きちだった、かっそうろが、あります！"
+  },
+  {
+   "narration": "そこなら、届く。機長は、進路を変えた。",
+   "telop": "そこなら【届く】",
+   "background": "glideMap",
+   "bgProps": {
+    "airportAt": -5,
+    "noRiver": true,
+    "airportLabel": "大きな空港",
+    "altLabel": "昔の空軍基地",
+    "riverAt": 0.6
+   }
+  },
+  {
+   "narration": "でも、その滑走路には、思いもよらないものが、待っていた。",
+   "telop": "【思いもよらないもの】が待っていた",
+   "background": "plain",
+   "bgProps": {
+    "from": "#1E1E24",
+    "to": "#0E0E12"
+   }
+  },
+  {
+   "narration": "飛行機は、無事に降りられるのか。後編に、つづく。",
+   "telop": "無事に【降りられるのか】",
+   "background": "black",
+   "camera": {
+    "from": 1.0,
+    "to": 1.0
+   },
+   "overlays": [
+    {
+     "type": "bigText",
+     "text": "後編につづく",
+     "at": 1.4,
+     "y": 560,
+     "color": "#FFFFFF",
+     "bg": "#1E1E1E"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"text":"ラムエア、タービン。風の力で回り、操縦に必要な、最低限の力を作る。","preset":{"speaker":"青山龍星","style":"ノーマル","speedScale":1.06,"pitchScale":0,"intonationScale":1.3,"pauseLengthScale":0.55,"volumeScale":1}}
